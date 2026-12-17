@@ -126,6 +126,7 @@ details.chap.passe{opacity:.7}details.chap summary{cursor:pointer;font:700 17px 
 @media (max-width:360px){.plus{font-size:14px}.seg button{padding:8px 10px}}
 .tout{display:block;width:100%;margin:2px 0 8px}.glist{display:grid;gap:6px}.gl{display:block;color:#fffbea;text-decoration:none;font-size:14px;text-align:left}
 .mrow em{display:block;font-style:normal;font-weight:500;font-size:13px;margin-top:2px}.mrow em.ok{color:#bff0b0}.mrow em.pas{color:#ffe27a}
+.lnk2.haut{display:block;padding:0 0 6px;margin-top:-4px}
 .print{display:none}
 @media (max-width:520px){.lab{font-size:12px;padding:4px}.gh{font-size:12px}.jeton.mini{font-size:13px}}
 @media print{
@@ -179,8 +180,8 @@ const lget = (k) => {
   } catch (_) {
   }
 };
-let orga = lget("orga") === "1", moi = lget("moi"), filtre = false, attente = null, appelOuvert = !lget("appel-vu");
-lset("appel-vu", "1");
+let orga = lget("orga") === "1", moi = lget("moi"), filtre = false, attente = null, appelOuvert = !(lget("moi") && lget("appel-vu"));
+if (lget("moi")) lset("appel-vu", "1");
 let S = null, etag = null, ready = false, offline = false, modal = null, sel = null, D = null, drag = null, hist = [], pending = [], sending = false, saveT = null, msg = { t: "", w: false }, msgT = null, alertOnly = false;
 const days = () => S.days.slice().sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
 const fday = (iso) => {
@@ -251,15 +252,15 @@ function placesLibres(d) {
   for (const s of S.slots) for (const b of L) if (!ferme(K(d.id, s.id, b.id))) n += Math.max(0, mx(K(d.id, s.id, b.id)) - cell(K(d.id, s.id, b.id)).length);
   return n;
 }
-function appelHTML(mini) {
+function appelHTML(mini, bascule) {
   const V = days().filter(vitrine);
   if (!V.length) return "";
   const go = '<div class="go">'.concat(V.map((d) => {
     const n = placesLibres(d);
     return '<button type="button" data-go="'.concat(d.id, '">⭐ ').concat(esc(fday(d.date)), "<small>").concat(n ? n + " place" + (n > 1 ? "s" : "") + " à prendre" : "Complet, merci !", "</small></button>");
   }).join(""), "</div>");
-  if (mini) return '<section class="appel mini" aria-label="Appel aux bénévoles">'.concat(go, '<button type="button" class="lnk2" id="appelplus">Lire l’appel ▾</button></section>');
-  return '<section class="appel" aria-label="Appel aux bénévoles"><h2>'.concat(esc(S.appel && S.appel.titre || APPEL_T), "</h2><p>").concat(gras(S.appel && S.appel.texte || APPEL_X), '</p>\n  <div class="go">').concat(V.map((d) => {
+  if (mini) return '<section class="appel mini" aria-label="Appel aux bénévoles">'.concat(go, '<button type="button" class="lnk2" id="appelplus" aria-expanded="false">Lire le message ▾</button></section>');
+  return '<section class="appel" aria-label="Appel aux bénévoles"><h2>'.concat(esc(S.appel && S.appel.titre || APPEL_T), "</h2><p>").concat(gras(S.appel && S.appel.texte || APPEL_X), "</p>").concat(bascule ? '<button type="button" class="lnk2 haut" id="appelmoins" aria-expanded="true">Réduire le message ▴</button>' : "", '\n  <div class="go">').concat(V.map((d) => {
     const n = placesLibres(d);
     return '<button type="button" data-go="'.concat(d.id, '">⭐ ').concat(esc(fday(d.date)), "<small>").concat(n ? n + " place" + (n > 1 ? "s" : "") + " à prendre" : "Complet, merci !", "</small></button>");
   }).join(""), "</div></section>");
@@ -466,7 +467,7 @@ function render() {
   const conf = new Set(st.conf.map((c) => c.id + "|" + c.d.id + "|" + c.s.id)), alertes = st.trop.length + st.conf.length;
   let h = '<header class="title"><img class="logo" src="logo-socaval.png" alt="So Caval"><div class="tcol"><h1 class="ttl">'.concat(esc(S.title), '</h1><div class="subt">').concat(esc(S.sub || ""), '</div></div>\n  <div class="tools"><button class="tb" id="undo" title="Annuler le dernier geste" aria-label="Annuler" ').concat(hist.length ? "" : "disabled", '>↶</button><button class="tb ').concat(S.locked ? "on" : "", '" id="lock" title="').concat(S.locked ? "Verrouillé : touche pour déverrouiller" : "Touche pour verrouiller", '" aria-label="Cadenas">').concat(S.locked ? "🔒" : "🔓", '</button><button class="tb" id="edit" title="Modifier le tableau (magasins, jours, créneaux, équipe)" aria-label="Modifier le tableau">✏️</button><button class="tb" id="export" title="Imprimer / Excel" aria-label="Imprimer ou exporter">🖨</button><button class="tb" id="aide" title="Mode d’emploi" aria-label="Mode d’emploi">?</button><button class="tb" id="vueben" title="Quitter le mode organisateur (vue bénévole)" aria-label="Vue bénévole">👁</button></div></header>\n  <div class="sub">').concat(S.locked ? '<span class="badge">🔒 Verrouillé</span>' : "", '<span class="badge"><b>').concat(st.n - st.vides, "/").concat(st.n, '</b> cases occupées</span><span class="badge"><b>').concat(st.vides, "</b> libre").concat(st.vides > 1 ? "s" : "", '</span><span class="badge"><b>').concat(st.pleines, "</b> complète").concat(st.pleines > 1 ? "s" : "", "</span>").concat(alertes ? '<button class="badge warn '.concat(alertOnly ? "on" : "", '" id="alertes">⚠ <b>').concat(alertes, "</b> alerte").concat(alertes > 1 ? "s" : "", "</button>") : "", "</div>\n  ").concat(essaiHTML(), '\n  <div class="status ').concat(msg.w ? "warn" : "", '" id="status" role="status">').concat(esc(msg.t), "</div>");
   if (alertOnly && alertes) h += '<div class="chap"><h2>Alertes</h2>'.concat(st.trop.map((t) => "<p>🔴 ".concat(esc(fday(t.d.date)), ", ").concat(esc(t.s.name.toLowerCase()), " – ").concat(esc(t.b.name), " : ").concat(t.c, " personnes pour ").concat(t.m, " places.</p>")).join("")).concat(st.conf.map((c) => "<p>🔴 ".concat(esc(mName(c.id)), " est à la fois à ").concat(esc(c.a.name), " et à ").concat(esc(c.b.name), " le ").concat(esc(fday(c.d.date)), " (").concat(esc(c.s.name.toLowerCase()), ").</p>")).join(""), "</div>");
-  h += appelHTML(!appelOuvert);
+  h += appelHTML(!appelOuvert, true);
   h += '<section class="bench" id="bench" aria-label="Équipe"><h2>Équipe <small>'.concat(S.locked ? "Tableau verrouillé" : "Glisse un nom dans une case, ou touche le nom puis la case", '</small></h2><div class="jetons">');
   for (const m of S.members) h += '<span class="jeton '.concat(sel && sel.id === m.id && sel.from === "bench" ? "sel" : "", '" data-j="').concat(m.id, '" data-from="bench" tabindex="0" role="button" aria-label="').concat(esc(m.name), ", ").concat(pl(countOf(m.id), "créneau").replace("créneaus", "créneaux"), '">').concat(esc(m.name), '<small title="créneaux">').concat(countOf(m.id), "</small></span>");
   h += '<button class="addm" id="addm">+ Nom</button></div>';
@@ -531,7 +532,7 @@ function libreDans(d, me) {
 function renderBen() {
   const me = moiOk(), sc = window.scrollY, a = auj();
   let h = '<header class="title"><img class="logo" src="logo-socaval.png" alt="So Caval"><div class="tcol"><h1 class="ttl">'.concat(esc(S.title), '</h1><div class="subt">').concat(esc(S.sub || ""), '</div></div>\n  <div class="tools">').concat(me ? '<button class="tb who" id="moi" title="Changer de prénom">👤 '.concat(esc(mName(me)), "</button>") : "", '<button class="tb" id="aide" aria-label="Mode d’emploi">?</button></div></header>\n  ').concat(essaiHTML(), '<div class="status ').concat(msg.w ? "warn" : "", '" id="status" role="status">').concat(esc(msg.t), "</div>");
-  h += appelHTML(!appelOuvert);
+  h += appelHTML(me ? !appelOuvert : false, !!me);
   if (S.locked) h += '<p class="essai">🔒 Les inscriptions sont fermées pour le moment.</p>';
   if (!me) h += '<section class="chap mes"><h2>Qui es-tu ?</h2><p class="aide2">Touche ton prénom, ton téléphone s’en souviendra.</p><div class="ident">'.concat(S.members.map((m) => '<button type="button" class="puce gros" data-iam="'.concat(m.id, '">').concat(esc(m.name), "</button>")).join(""), '<button type="button" class="addm" id="nouveau">+ Je ne suis pas dans la liste</button></div></section>');
   else {
@@ -692,6 +693,7 @@ function inscrire(k) {
 function choisirMoi(id) {
   moi = id;
   lset("moi", id);
+  lset("appel-vu", "1");
   const k = attente;
   attente = null;
   modal = null;
@@ -871,6 +873,10 @@ root.addEventListener("click", (e) => {
     }
     if (id === "appelplus") {
       appelOuvert = true;
+      return render();
+    }
+    if (id === "appelmoins") {
+      appelOuvert = false;
       return render();
     }
     if (id === "orga") return ouvrir(orgaDlg);
