@@ -108,7 +108,7 @@ textarea.txt{font:inherit;resize:vertical}
 .puce{display:inline-flex;align-items:center;min-height:28px;padding:1px 8px;border-radius:8px;background:var(--card);color:var(--ink);font:600 14px system-ui,sans-serif;box-shadow:0 2px 0 #b8ad8a;border:0}
 .puce.moi{background:linear-gradient(145deg,var(--gold1),var(--gold2));color:#4a2c00;box-shadow:0 2px 0 #9b6f10}
 .puce.gros{min-height:44px;padding:6px 14px;font-size:17px;cursor:pointer}
-.plus{display:block;width:100%;border:0;border-radius:10px;min-height:42px;margin-top:4px;padding:6px 10px;font-weight:800;font-size:16px;background:linear-gradient(var(--gold1),var(--gold2));color:#3a2a00;box-shadow:0 3px 0 #9b6f10;cursor:pointer}
+.plus{display:block;width:100%;white-space:nowrap;border:0;border-radius:10px;min-height:42px;margin-top:4px;padding:6px 4px;font-weight:800;font-size:15px;background:linear-gradient(var(--gold1),var(--gold2));color:#3a2a00;box-shadow:0 3px 0 #9b6f10;cursor:pointer}
 .plus:active{transform:translateY(2px);box-shadow:0 1px 0 #9b6f10}
 .quit{border:1px solid var(--line);background:rgba(0,0,0,.25);border-radius:10px;min-height:38px;padding:4px 10px;font-size:13.5px;cursor:pointer;margin-top:4px}
 .info{display:block;font-size:12.5px;opacity:.7;font-style:italic;margin-top:4px}
@@ -118,11 +118,12 @@ body.ben .cell{cursor:default;padding-bottom:20px}body.ben .cell.moi{border-styl
 .ident{display:flex;flex-wrap:wrap;gap:8px}
 .mrow{display:flex;gap:6px 8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-top:1px solid rgba(255,255,255,.12)}.mrow span{flex:1 1 180px;font-weight:600}.mrow .quit{margin:0}
 .who{font-size:15px;font-weight:700;white-space:nowrap}
-.frow{margin:0 0 10px}.chip{border:2px solid #fff7dc;background:rgba(70,38,12,.78);color:#fffbea;padding:8px 16px;border-radius:999px;min-height:44px;font-weight:700;cursor:pointer}.chip.on{background:var(--card);color:var(--ink)}
+.frow{margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.flab{font-weight:700;color:#3a1d08}.seg{display:inline-flex;background:rgba(70,38,12,.78);border-radius:999px;padding:3px;border:2px solid #fff7dc}.seg button{white-space:nowrap;border:0;background:none;color:#fffbea;border-radius:999px;padding:8px 13px;min-height:40px;font-weight:700;cursor:pointer}.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 4px rgba(0,0,0,.25)}.chip{border:2px solid #fff7dc;background:rgba(70,38,12,.78);color:#fffbea;padding:8px 16px;border-radius:999px;min-height:44px;font-weight:700;cursor:pointer}.chip.on{background:var(--card);color:var(--ink)}
 .foot{text-align:center;margin-top:22px}.foot button{background:rgba(70,38,12,.6);color:#fffbea;border:0;border-radius:10px;padding:8px 14px;min-height:40px;font-size:14px;cursor:pointer}
 .appel.mini{padding:10px 12px}.appel.mini::after{display:none}.lnk2{background:none;border:0;color:#9e1b2a;font-weight:700;padding:8px 2px 0;cursor:pointer;min-height:36px}
 details.chap.passe{opacity:.7}details.chap summary{cursor:pointer;font:700 17px var(--hand);min-height:32px}
 .agbtns{display:grid;gap:10px}.ag{display:block;text-align:center;text-decoration:none;font-size:17px}.ag small{display:block;font-weight:500;font-size:13px;opacity:.85}
+@media (max-width:360px){.plus{font-size:14px}.seg button{padding:8px 10px}}
 .print{display:none}
 @media (max-width:520px){.lab{font-size:12px;padding:4px}.gh{font-size:12px}.jeton.mini{font-size:13px}}
 @media print{
@@ -538,8 +539,8 @@ function renderBen() {
       return '<div class="mrow"><span>'.concat(esc(q.txt), '</span><button type="button" class="quit" data-ics="').concat(k, '">📅 Agenda</button>').concat(S.locked ? "" : '<button type="button" class="quit" data-quit="'.concat(k, '">Me retirer</button>'), "</div>");
     }).join("") : '<p class="aide2">Aucun pour l’instant : touche « Je m’inscris » dans une case libre.</p>', "</section>");
   }
-  h += '<div class="frow"><button type="button" class="chip '.concat(filtre ? "on" : "", '" id="filtre" aria-pressed="').concat(filtre, '">').concat(filtre ? "✓ " : "", "Créneaux libres seulement</button></div>");
-  const cols = "grid-template-columns:minmax(78px,.55fr) repeat(".concat(S.shops.length, ",minmax(").concat(S.shops.length > 2 ? 130 : 0, "px,1fr))");
+  h += '<div class="frow"><span class="flab">Afficher :</span><div class="seg" role="group" aria-label="Afficher"><button type="button" data-vue="tous" aria-pressed="'.concat(!filtre, '">Tout afficher</button><button type="button" data-vue="libres" aria-pressed="').concat(filtre, '">Libres seulement</button></div></div>');
+  const cols = "grid-template-columns:minmax(66px,.42fr) repeat(".concat(S.shops.length, ",minmax(").concat(S.shops.length > 2 ? 130 : 0, "px,1fr))");
   h += '<div class="days">';
   let caches = 0;
   for (const d of days()) {
@@ -820,8 +821,8 @@ root.addEventListener("click", (e) => {
       attente = null;
       return ouvrir(jeSuisDlg);
     }
-    if (id === "filtre") {
-      filtre = !filtre;
+    if (b.dataset.vue) {
+      filtre = b.dataset.vue === "libres";
       return render();
     }
     if (id === "appelplus") {
