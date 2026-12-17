@@ -122,6 +122,7 @@ body.ben .cell{cursor:default;padding-bottom:20px}body.ben .cell.moi{border-styl
 .foot{text-align:center;margin-top:22px}.foot button{background:rgba(70,38,12,.6);color:#fffbea;border:0;border-radius:10px;padding:8px 14px;min-height:40px;font-size:14px;cursor:pointer}
 .appel.mini{padding:10px 12px}.appel.mini::after{display:none}.lnk2{background:none;border:0;color:#9e1b2a;font-weight:700;padding:8px 2px 0;cursor:pointer;min-height:36px}
 details.chap.passe{opacity:.7}details.chap summary{cursor:pointer;font:700 17px var(--hand);min-height:32px}
+.agbtns{display:grid;gap:10px}.ag{display:block;text-align:center;text-decoration:none;font-size:17px}.ag small{display:block;font-weight:500;font-size:13px;opacity:.85}
 .print{display:none}
 @media (max-width:520px){.lab{font-size:12px;padding:4px}.gh{font-size:12px}.jeton.mini{font-size:13px}}
 @media print{
@@ -592,13 +593,35 @@ const okDlg = (k) => () => {
 };
 const orgaDlg = () => '<div class="modal"><form class="dlg" id="orgaform"><h2>Accès organisateur</h2><p>Pour modifier le tableau, placer ou retirer n’importe qui.</p><label class="f" for="f-ocode">Code du cadenas</label><input class="txt" id="f-ocode" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8" required>'.concat(API ? "" : '<p class="aide2">Version d’essai : n’importe quel code fonctionne.</p>', '<p class="msg" id="omsg" role="status"></p><div class="acts"><button type="button" class="ghostbtn" id="cancel">Annuler</button><button class="bigbtn">Entrer</button></div></form></div>');
 const aideBen = () => '<div class="modal"><div class="dlg"><h2>Comment ça marche ?</h2><ul class="aidelst"><li><span class="ai">👤</span><span>Touche ton prénom une fois : ton téléphone s’en souvient.</span></li><li><span class="ai">➕</span><span>Touche « + Moi » dans une case libre pour t’inscrire.</span></li><li><span class="ai">📅</span><span>Ajoute le créneau à ton agenda pour recevoir un rappel la veille et une heure avant.</span></li><li><span class="ai">↩</span><span>Un empêchement ? « Me retirer » libère ta place.</span></li></ul><div class="acts"><button class="bigbtn" id="cancel">Compris</button></div></div></div>';
-function ics(k) {
-  const q = quand(k);
-  if (!q.d) return;
-  const dt = q.d.date.replace(/-/g, ""), hs = [];
+function heures(q) {
+  const hs = [];
   String(q.s && q.s.hours || "").replace(/(\d{1,2})\s*(?:h|:)\s*(\d{2})?/gi, (_, h, mi) => {
     hs.push(pad(+h) + (mi || "00") + "00");
   });
+  return hs;
+}
+function gcal(k) {
+  const q = quand(k);
+  if (!q.d) return "#";
+  const dt = q.d.date.replace(/-/g, ""), hs = heures(q);
+  let dates;
+  if (hs.length >= 2) dates = dt + "T" + hs[0] + "/" + dt + "T" + hs[1];
+  else {
+    const n = /* @__PURE__ */ new Date(q.d.date + "T12:00");
+    n.setDate(n.getDate() + 1);
+    dates = dt + "/" + n.getFullYear() + pad(n.getMonth() + 1) + pad(n.getDate());
+  }
+  const u = new URLSearchParams({ action: "TEMPLATE", text: "🎁 Papiers cadeaux – " + (q.b ? q.b.name : ""), dates, ctz: "Europe/Paris", location: q.b ? q.b.name : "", details: "So Caval – emballage des cadeaux (" + (q.s ? q.s.name : "") + "). Planning : " + location.href.split("#")[0] });
+  return "https://calendar.google.com/calendar/render?" + u.toString();
+}
+const agendaDlg = (k) => () => {
+  const q = quand(k);
+  return '<div class="modal"><div class="dlg"><h2>📅 Ajouter à mon agenda</h2><p><b>'.concat(esc(q.txt), '</b></p><p class="aide2">Choisis l’agenda que tu utilises :</p><div class="agbtns"><a class="bigbtn ag" href="').concat(esc(gcal(k)), '" target="_blank" rel="noopener">Google Agenda<small>Android, Gmail</small></a><button type="button" class="bigbtn ag" data-icsdl="').concat(k, '">Calendrier iPhone / Outlook<small>rappels la veille et 1 h avant</small></button></div><p class="aide2" style="margin-top:10px">Sur ordinateur, avec Outlook : ouvre le fichier téléchargé pour l’enregistrer.</p><div class="acts"><button class="ghostbtn" id="cancel">Fermer</button></div></div></div>');
+};
+function ics(k) {
+  const q = quand(k);
+  if (!q.d) return;
+  const dt = q.d.date.replace(/-/g, ""), hs = heures(q);
   const nl = "\r\n", now = /* @__PURE__ */ new Date(), st = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + "T" + pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + "00Z", e = (t) => String(t).replace(/[\\;,]/g, (m) => "\\" + m);
   let d1, d2;
   if (hs.length >= 2) {
@@ -774,8 +797,9 @@ root.addEventListener("click", (e) => {
       commit(() => retirer(me, k));
       return status("Tu es retiré(e) : " + q.txt + ".");
     }
-    if (b.dataset.ics) {
-      ics(b.dataset.ics);
+    if (b.dataset.ics) return ouvrir(agendaDlg(b.dataset.ics));
+    if (b.dataset.icsdl) {
+      ics(b.dataset.icsdl);
       return;
     }
     if (b.dataset.iam) return choisirMoi(b.dataset.iam);
