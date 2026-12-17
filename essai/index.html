@@ -124,6 +124,7 @@ body.ben .cell{cursor:default;padding-bottom:20px}body.ben .cell.moi{border-styl
 details.chap.passe{opacity:.7}details.chap summary{cursor:pointer;font:700 17px var(--hand);min-height:32px}
 .agbtns{display:grid;gap:10px}.ag{display:block;text-align:center;text-decoration:none;font-size:17px}.ag small{display:block;font-weight:500;font-size:13px;opacity:.85}
 @media (max-width:360px){.plus{font-size:14px}.seg button{padding:8px 10px}}
+.tout{display:block;width:100%;margin:2px 0 8px}.glist{display:grid;gap:6px}.gl{display:block;color:#fffbea;text-decoration:none;font-size:14px;text-align:left}
 .print{display:none}
 @media (max-width:520px){.lab{font-size:12px;padding:4px}.gh{font-size:12px}.jeton.mini{font-size:13px}}
 @media print{
@@ -534,7 +535,7 @@ function renderBen() {
   if (!me) h += '<section class="chap mes"><h2>Qui es-tu ?</h2><p class="aide2">Touche ton prénom, ton téléphone s’en souviendra.</p><div class="ident">'.concat(S.members.map((m) => '<button type="button" class="puce gros" data-iam="'.concat(m.id, '">').concat(esc(m.name), "</button>")).join(""), '<button type="button" class="addm" id="nouveau">+ Je ne suis pas dans la liste</button></div></section>');
   else {
     const L = mesCases(me);
-    h += '<section class="chap mes"><h2>Mes créneaux <small>'.concat(L.length ? pl(L.length, "créneau").replace("créneaus", "créneaux") : "", "</small></h2>").concat(L.length ? L.map((k) => {
+    h += '<section class="chap mes"><h2>Mes créneaux <small>'.concat(L.length ? pl(L.length, "créneau").replace("créneaus", "créneaux") : "", "</small></h2>").concat(L.length > 1 ? '<button type="button" class="bigbtn tout" id="toutagenda">📅 Tout ajouter à mon agenda</button>' : "").concat(L.length ? L.map((k) => {
       const q = quand(k);
       return '<div class="mrow"><span>'.concat(esc(q.txt), '</span><button type="button" class="quit" data-ics="').concat(k, '">📅 Agenda</button>').concat(S.locked ? "" : '<button type="button" class="quit" data-quit="'.concat(k, '">Me retirer</button>'), "</div>");
     }).join("") : '<p class="aide2">Aucun pour l’instant : touche « Je m’inscris » dans une case libre.</p>', "</section>");
@@ -623,11 +624,11 @@ const agendaDlg = (k) => () => {
   const q = quand(k);
   return '<div class="modal"><div class="dlg"><h2>📅 Ajouter à mon agenda</h2><p><b>'.concat(esc(q.txt), '</b></p><p class="aide2">Choisis l’agenda que tu utilises :</p><div class="agbtns"><a class="bigbtn ag" href="').concat(esc(gcal(k)), '" target="_blank" rel="noopener">Google Agenda<small>Android, Gmail</small></a><button type="button" class="bigbtn ag" data-icsdl="').concat(k, '">Calendrier iPhone / Outlook<small>rappels la veille et 1 h avant</small></button></div><p class="aide2" style="margin-top:10px">Sur ordinateur, avec Outlook : ouvre le fichier téléchargé pour l’enregistrer.</p><div class="acts"><button class="ghostbtn" id="cancel">Fermer</button></div></div></div>');
 };
-function ics(k) {
+function vevent(k) {
   const q = quand(k);
-  if (!q.d) return;
+  if (!q.d) return [];
   const dt = q.d.date.replace(/-/g, ""), hs = heures(q);
-  const nl = "\r\n", now = /* @__PURE__ */ new Date(), st = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + "T" + pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + "00Z", e = (t) => String(t).replace(/[\\;,]/g, (m) => "\\" + m);
+  const now = /* @__PURE__ */ new Date(), st = now.getUTCFullYear() + pad(now.getUTCMonth() + 1) + pad(now.getUTCDate()) + "T" + pad(now.getUTCHours()) + pad(now.getUTCMinutes()) + "00Z", e = (t) => String(t).replace(/[\\;,]/g, (m) => "\\" + m);
   let d1, d2;
   if (hs.length >= 2) {
     d1 = "DTSTART:" + dt + "T" + hs[0];
@@ -639,14 +640,24 @@ function ics(k) {
     d2 = "DTEND;VALUE=DATE:" + n.getFullYear() + pad(n.getMonth() + 1) + pad(n.getDate());
   }
   const al = (t) => ["BEGIN:VALARM", "TRIGGER:" + t, "ACTION:DISPLAY", "DESCRIPTION:Papiers cadeaux So Caval", "END:VALARM"];
-  const txt = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//So Caval//Papiers cadeaux//FR", "BEGIN:VEVENT", "UID:" + k.replace(/\|/g, "-") + "-" + (moi || "x") + "@socaval", "DTSTAMP:" + st, d1, d2, "SUMMARY:" + e("🎁 Papiers cadeaux – " + (q.b ? q.b.name : "")), "LOCATION:" + e(q.b ? q.b.name : ""), "DESCRIPTION:" + e("So Caval – emballage des cadeaux (" + (q.s ? q.s.name : "") + "). Planning : " + location.href.split("#")[0]), ...al("-P1D"), ...al("-PT1H"), "END:VEVENT", "END:VCALENDAR"].join(nl) + nl;
+  return ["BEGIN:VEVENT", "UID:" + k.replace(/\|/g, "-") + "-" + (moi || "x") + "@socaval", "DTSTAMP:" + st, d1, d2, "SUMMARY:" + e("🎁 Papiers cadeaux – " + (q.b ? q.b.name : "")), "LOCATION:" + e(q.b ? q.b.name : ""), "DESCRIPTION:" + e("So Caval – emballage des cadeaux (" + (q.s ? q.s.name : "") + "). Planning : " + location.href.split("#")[0]), ...al("-P1D"), ...al("-PT1H"), "END:VEVENT"];
+}
+function ics(keys) {
+  keys = [].concat(keys).filter((k) => quand(k).d);
+  if (!keys.length) return;
+  const nl = "\r\n";
+  const txt = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//So Caval//Papiers cadeaux//FR"].concat(...keys.map(vevent), ["END:VCALENDAR"]).join(nl) + nl;
   const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
   if (ios) {
     location.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(txt);
     return;
   }
-  telecharger(new Blob([txt], { type: "text/calendar;charset=utf-8" }), "papiers-cadeaux-" + q.d.date + ".ics");
+  telecharger(new Blob([txt], { type: "text/calendar;charset=utf-8" }), keys.length > 1 ? "papiers-cadeaux-mes-creneaux.ics" : "papiers-cadeaux-" + quand(keys[0]).d.date + ".ics");
 }
+const toutDlg = () => {
+  const L = mesCases(moiOk());
+  return '<div class="modal"><div class="dlg"><h2>📅 Tous mes créneaux dans mon agenda</h2><p>'.concat(pl(L.length, "créneau").replace("créneaus", "créneaux"), ' :</p>\n  <div class="agbtns"><button type="button" class="bigbtn ag" data-icsall="1">Calendrier iPhone / Outlook<small>tous d’un coup, rappels la veille et 1 h avant</small></button></div>\n  <p class="aide2" style="margin-top:14px"><b>Google Agenda</b> n’accepte qu’un créneau à la fois depuis un téléphone : touche-les l’un après l’autre.</p>\n  <div class="glist">').concat(L.map((k) => '<a class="ghostbtn gl" href="'.concat(esc(gcal(k)), '" target="_blank" rel="noopener">').concat(esc(quand(k).txt), " ↗</a>")).join(""), '</div>\n  <p class="aide2" style="margin-top:10px">Si tu t’inscris plus tard à un autre créneau, ajoute-le aussi.</p><div class="acts"><button class="ghostbtn" id="cancel">Fermer</button></div></div></div>');
+};
 function inscrire(k) {
   const me = moiOk();
   if (!me) {
@@ -812,6 +823,11 @@ root.addEventListener("click", (e) => {
       ics(b.dataset.icsdl);
       return;
     }
+    if (b.dataset.icsall) {
+      ics(mesCases(moiOk()));
+      return;
+    }
+    if (id === "toutagenda") return ouvrir(toutDlg);
     if (b.dataset.iam) return choisirMoi(b.dataset.iam);
     if (id === "moi") {
       attente = null;
