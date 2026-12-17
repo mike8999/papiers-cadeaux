@@ -83,6 +83,7 @@ body.locked .jeton{cursor:default}
 .row .txt{flex:1}.row .n{flex:0 0 74px}.row .h{flex:0 0 110px}
 .vit{flex:none;display:flex;align-items:center;gap:4px;font-size:14px;white-space:nowrap}.vit input{width:22px;height:22px}
 textarea.txt{font:inherit;resize:vertical}
+.mv{flex:none;width:40px;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.08);cursor:pointer;font-size:14px}.mv:disabled{opacity:.25;cursor:default}
 .del{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(120,30,15,.4);cursor:pointer}
 .add{border:1px dashed var(--line);background:none;border-radius:10px;padding:6px 12px;cursor:pointer;min-height:40px;font-weight:600}
 .msg{min-height:20px;font-size:14px;color:#ffd2c7}
@@ -482,7 +483,7 @@ function editDlg() {
   return '<div class="modal"><form class="dlg wide" id="editform"><h2>✏️ Modifier le tableau</h2>\n  <label class="f" for="e-t">Titre</label><input class="txt" id="e-t" data-ed="title" value="'.concat(esc(D.title), '" maxlength="60">\n  <label class="f" for="e-s">Sous-titre</label><input class="txt" id="e-s" data-ed="sub" value="').concat(esc(D.sub || ""), '" maxlength="80">\n  <h3>Appel aux bénévoles</h3><label class="f" for="e-at">Titre</label><input class="txt" id="e-at" data-ed="appel.titre" value="').concat(esc(D.appel.titre), '" maxlength="80">\n  <label class="f" for="e-ax">Texte <small>(entoure un mot de ** pour le mettre en gras)</small></label><textarea class="txt" id="e-ax" data-ed="appel.texte" rows="5" maxlength="600">').concat(esc(D.appel.texte), '</textarea>\n  <h3>Magasins <small style="font-weight:400;color:#fffbea">nom · max par défaut</small></h3>').concat(D.shops.map((b, i) => r("shops", i, '<input class="txt" data-ed="shops.'.concat(i, '.name" value="').concat(esc(b.name), '" aria-label="Magasin" maxlength="40" required><input class="txt n" type="number" min="1" max="20" inputmode="numeric" data-ed="shops.').concat(i, '.max" value="').concat(b.max, '" aria-label="Nombre maximum par case">'))).join(""), '<button type="button" class="add" data-add="shops">+ Magasin</button>\n  <h3>Jours</h3>').concat(D.days.map((d, i) => r("days", i, '<input class="txt" type="date" data-ed="days.'.concat(i, '.date" value="').concat(esc(d.date), '" aria-label="Date" required><label class="vit"><input type="checkbox" data-vit="').concat(i, '" ').concat(vitrine(d) ? "checked" : "", "> ⭐ vitrine</label>"))).join(""), '<button type="button" class="add" data-add="days">+ Jour</button>\n  <h3>Créneaux <small style="font-weight:400;color:#fffbea">nom · horaires</small></h3>').concat(D.slots.map((s, i) => r("slots", i, '<input class="txt" data-ed="slots.'.concat(i, '.name" value="').concat(esc(s.name), '" aria-label="Créneau" maxlength="30" required><input class="txt h" data-ed="slots.').concat(i, '.hours" value="').concat(esc(s.hours), '" aria-label="Horaires" maxlength="20">'))).join(""), '<button type="button" class="add" data-add="slots">+ Créneau</button>\n  <h3>Créneaux ouverts <small style="font-weight:400;color:#fffbea">case cochée = ouvert · nombre = personnes max</small></h3><p style="font-size:14px;opacity:.85;margin:0">Un créneau fermé ne peut recevoir personne ; les noms déjà inscrits y sont retirés à l’enregistrement.</p>\n  ').concat(D.days.slice().sort((a, b) => a.date < b.date ? -1 : 1).map((d) => '<div class="ouvj">'.concat(esc(fday(d.date)), '</div><table class="ouv"><tr><th></th>').concat(D.shops.map((b) => "<th>".concat(esc(b.name || "?"), "</th>")).join(""), "</tr>").concat(D.slots.map((sl) => "<tr><td>".concat(esc(sl.name || "?"), "</td>").concat(D.shops.map((b) => {
     const k = K(d.id, sl.id, b.id);
     return '<td><span class="oc"><input type="checkbox" data-ouv="'.concat(k, '" ').concat(D.fermes[k] ? "" : "checked", ' aria-label="').concat(esc(fday(d.date) + " " + sl.name + " " + b.name), ' ouvert"><input class="txt pl" type="number" min="1" max="20" inputmode="numeric" data-mc="').concat(k, '" value="').concat(D.maxCase[k] || b.max || 1, '" aria-label="Nombre de personnes ').concat(esc(fday(d.date) + " " + sl.name + " " + b.name), '" ').concat(D.fermes[k] ? "disabled" : "", "></span></td>");
-  }).join(""), "</tr>")).join(""), "</table>")).join(""), "\n  <h3>Équipe</h3>").concat(D.members.map((m, i) => r("members", i, '<input class="txt" data-ed="members.'.concat(i, '.name" value="').concat(esc(m.name), '" aria-label="Nom" maxlength="40" required>'))).join(""), '<button type="button" class="add" data-add="members">+ Personne</button>\n  <p style="font-size:14px;opacity:.85">Supprimer un magasin, un jour, un créneau ou une personne libère les cases concernées.</p>\n  <div class="acts"><button type="button" class="ghostbtn" id="cancel">Annuler</button><button class="bigbtn">Enregistrer</button></div></form></div>');
+  }).join(""), "</tr>")).join(""), "</table>")).join(""), "\n  <h3>Équipe</h3>").concat(D.members.map((m, i) => r("members", i, '<button type="button" class="mv" data-mv="'.concat(i, '|-1" aria-label="Monter ').concat(esc(m.name), '" ').concat(i ? "" : "disabled", '>▲</button><button type="button" class="mv" data-mv="').concat(i, '|1" aria-label="Descendre ').concat(esc(m.name), '" ').concat(i < D.members.length - 1 ? "" : "disabled", '>▼</button><input class="txt" data-ed="members.').concat(i, '.name" value="').concat(esc(m.name), '" aria-label="Nom" maxlength="40" required>'))).join(""), '<button type="button" class="add" data-add="members">+ Personne</button> <button type="button" class="add" id="tri">A → Z</button>\n  <p style="font-size:14px;opacity:.85">Supprimer un magasin, un jour, un créneau ou une personne libère les cases concernées.</p>\n  <div class="acts"><button type="button" class="ghostbtn" id="cancel">Annuler</button><button class="bigbtn">Enregistrer</button></div></form></div>');
 }
 function crc32(u) {
   let c, t = crc32.t;
@@ -630,6 +631,21 @@ root.addEventListener("click", (e) => {
     }
     if (id === "alertes") {
       alertOnly = !alertOnly;
+      return render();
+    }
+    if (b.dataset.mv) {
+      const q = b.dataset.mv.split("|"), i = +q[0], j = i + +q[1];
+      if (j < 0 || j >= D.members.length) return;
+      const t2 = D.members[i];
+      D.members[i] = D.members[j];
+      D.members[j] = t2;
+      render();
+      const nb = document.querySelector('[data-mv="'.concat(j, "|").concat(q[1], '"]'));
+      (nb && !nb.disabled ? nb : document.querySelector('[data-ed="members.'.concat(j, '.name"]'))).focus();
+      return;
+    }
+    if (id === "tri") {
+      D.members.sort((a, c2) => a.name.localeCompare(c2.name, "fr", { sensitivity: "base" }));
       return render();
     }
     if (b.dataset.del) {

@@ -83,6 +83,7 @@ body.locked .jeton{cursor:default}
 .row .txt{flex:1}.row .n{flex:0 0 74px}.row .h{flex:0 0 110px}
 .vit{flex:none;display:flex;align-items:center;gap:4px;font-size:14px;white-space:nowrap}.vit input{width:22px;height:22px}
 textarea.txt{font:inherit;resize:vertical}
+.mv{flex:none;width:40px;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.08);cursor:pointer;font-size:14px}.mv:disabled{opacity:.25;cursor:default}
 .del{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(120,30,15,.4);cursor:pointer}
 .add{border:1px dashed var(--line);background:none;border-radius:10px;padding:6px 12px;cursor:pointer;min-height:40px;font-weight:600}
 .msg{min-height:20px;font-size:14px;color:#ffd2c7}
@@ -284,7 +285,7 @@ function editDlg(){const r=(sec,i,inner)=>`<div class="row">${inner}<button type
   <h3>Créneaux <small style="font-weight:400;color:#fffbea">nom · horaires</small></h3>${D.slots.map((s,i)=>r('slots',i,`<input class="txt" data-ed="slots.${i}.name" value="${esc(s.name)}" aria-label="Créneau" maxlength="30" required><input class="txt h" data-ed="slots.${i}.hours" value="${esc(s.hours)}" aria-label="Horaires" maxlength="20">`)).join('')}<button type="button" class="add" data-add="slots">+ Créneau</button>
   <h3>Créneaux ouverts <small style="font-weight:400;color:#fffbea">case cochée = ouvert · nombre = personnes max</small></h3><p style="font-size:14px;opacity:.85;margin:0">Un créneau fermé ne peut recevoir personne ; les noms déjà inscrits y sont retirés à l’enregistrement.</p>
   ${D.days.slice().sort((a,b)=>a.date<b.date?-1:1).map(d=>`<div class="ouvj">${esc(fday(d.date))}</div><table class="ouv"><tr><th></th>${D.shops.map(b=>`<th>${esc(b.name||'?')}</th>`).join('')}</tr>${D.slots.map(sl=>`<tr><td>${esc(sl.name||'?')}</td>${D.shops.map(b=>{const k=K(d.id,sl.id,b.id);return `<td><span class="oc"><input type="checkbox" data-ouv="${k}" ${D.fermes[k]?'':'checked'} aria-label="${esc(fday(d.date)+' '+sl.name+' '+b.name)} ouvert"><input class="txt pl" type="number" min="1" max="20" inputmode="numeric" data-mc="${k}" value="${D.maxCase[k]||b.max||1}" aria-label="Nombre de personnes ${esc(fday(d.date)+' '+sl.name+' '+b.name)}" ${D.fermes[k]?'disabled':''}></span></td>`}).join('')}</tr>`).join('')}</table>`).join('')}
-  <h3>Équipe</h3>${D.members.map((m,i)=>r('members',i,`<input class="txt" data-ed="members.${i}.name" value="${esc(m.name)}" aria-label="Nom" maxlength="40" required>`)).join('')}<button type="button" class="add" data-add="members">+ Personne</button>
+  <h3>Équipe</h3>${D.members.map((m,i)=>r('members',i,`<button type="button" class="mv" data-mv="${i}|-1" aria-label="Monter ${esc(m.name)}" ${i?'':'disabled'}>▲</button><button type="button" class="mv" data-mv="${i}|1" aria-label="Descendre ${esc(m.name)}" ${i<D.members.length-1?'':'disabled'}>▼</button><input class="txt" data-ed="members.${i}.name" value="${esc(m.name)}" aria-label="Nom" maxlength="40" required>`)).join('')}<button type="button" class="add" data-add="members">+ Personne</button> <button type="button" class="add" id="tri">A → Z</button>
   <p style="font-size:14px;opacity:.85">Supprimer un magasin, un jour, un créneau ou une personne libère les cases concernées.</p>
   <div class="acts"><button type="button" class="ghostbtn" id="cancel">Annuler</button><button class="bigbtn">Enregistrer</button></div></form></div>`}
 
@@ -334,6 +335,8 @@ root.addEventListener('click',e=>{const t=e.target;
     if(id==='undo'){if(!hist.length)return;const prev=hist.pop();sel=null;return commit(()=>{const p=JSON.parse(prev);S.cells=p.cells;S.members=p.members;S.shops=p.shops;S.days=p.days;S.slots=p.slots;S.title=p.title;S.sub=p.sub;S.appel=p.appel;S.fermes=p.fermes;S.maxCase=p.maxCase;cleanCells();return ''},true)}
     if(b.dataset.go){const el=document.getElementById('jour-'+b.dataset.go),bn=$('#bench');if(el)window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-(bn?bn.offsetHeight+10:0));return}
     if(id==='alertes'){alertOnly=!alertOnly;return render()}
+    if(b.dataset.mv){const q=b.dataset.mv.split('|'),i=+q[0],j=i+(+q[1]);if(j<0||j>=D.members.length)return;const t=D.members[i];D.members[i]=D.members[j];D.members[j]=t;render();const nb=document.querySelector(`[data-mv="${j}|${q[1]}"]`);(nb&&!nb.disabled?nb:document.querySelector(`[data-ed="members.${j}.name"]`)).focus();return}
+    if(id==='tri'){D.members.sort((a,c)=>a.name.localeCompare(c.name,'fr',{sensitivity:'base'}));return render()}
     if(b.dataset.del){const p=b.dataset.del.split('.');D[p[0]].splice(+p[1],1);return render()}
     if(b.dataset.add){const a=b.dataset.add;
       if(a==='shops')D.shops.push({id:uid('b'),name:'',max:2});
