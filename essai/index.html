@@ -536,7 +536,7 @@ function renderBen() {
     h += '<section class="chap mes"><h2>Mes créneaux <small>'.concat(L.length ? pl(L.length, "créneau").replace("créneaus", "créneaux") : "", "</small></h2>").concat(L.length ? L.map((k) => {
       const q = quand(k);
       return '<div class="mrow"><span>'.concat(esc(q.txt), '</span><button type="button" class="quit" data-ics="').concat(k, '">📅 Agenda</button>').concat(S.locked ? "" : '<button type="button" class="quit" data-quit="'.concat(k, '">Me retirer</button>'), "</div>");
-    }).join("") : '<p class="aide2">Aucun pour l’instant : touche « + Moi » dans une case libre.</p>', "</section>");
+    }).join("") : '<p class="aide2">Aucun pour l’instant : touche « Je m’inscris » dans une case libre.</p>', "</section>");
   }
   h += '<div class="frow"><button type="button" class="chip '.concat(filtre ? "on" : "", '" id="filtre" aria-pressed="').concat(filtre, '">').concat(filtre ? "✓ " : "", "Créneaux libres seulement</button></div>");
   const cols = "grid-template-columns:minmax(78px,.55fr) repeat(".concat(S.shops.length, ",minmax(").concat(S.shops.length > 2 ? 130 : 0, "px,1fr))");
@@ -580,7 +580,7 @@ function grille(d, me, cols) {
       else if (S.locked) act = "";
       else if (n >= m) act = '<span class="info">Complet</span>';
       else if (ailleurs) act = '<span class="info">Tu es à '.concat(esc(ailleurs.name), "</span>");
-      else act = '<button type="button" class="plus" data-moi="'.concat(k, '">+ Moi</button>');
+      else act = '<button type="button" class="plus" data-moi="'.concat(k, '">Je m’inscris</button>');
       h += '<div class="cell '.concat(n >= m ? "pleine" : "", " ").concat(mien ? "moi" : "", '"><div class="cj">').concat(c.map((id) => '<span class="puce '.concat(id === me ? "moi" : "", '">').concat(esc(mName(id)), "</span>")).join(""), "</div>").concat(act, '<span class="cnt">').concat(n, "/").concat(m, "</span></div>");
     }
   }
@@ -591,8 +591,12 @@ const okDlg = (k) => () => {
   const q = quand(k);
   return '<div class="modal"><div class="dlg"><h2>C’est noté, '.concat(esc(mName(moi)), ' ! 🎁</h2><p style="font-size:18px"><b>').concat(esc(q.d ? fday(q.d.date) : ""), "</b><br>").concat(esc(q.s ? q.s.name + " · " + q.s.hours : ""), "<br>").concat(esc(q.b ? q.b.name : ""), "</p>").concat(q.d && vitrine(q.d) ? "<p>⭐ Jour vitrine Caval Jump : merci, ta présence compte double !</p>" : "", '<div class="acts"><button class="ghostbtn" data-ics="').concat(k, '">📅 Ajouter à mon agenda</button><button class="bigbtn" id="cancel">OK</button></div></div></div>');
 };
+const quitDlg = (k) => () => {
+  const q = quand(k);
+  return '<div class="modal"><div class="dlg"><h2>Te retirer de ce créneau ?</h2><p><b>'.concat(esc(q.txt), '</b></p><p>📅 Si tu l’avais ajouté à ton agenda, pense à <b>effacer le rendez-vous</b> : l’appli ne peut pas le faire à ta place.</p><div class="acts"><button class="ghostbtn" id="cancel">Annuler</button><button class="bigbtn" data-quitok="').concat(k, '">Oui, me retirer</button></div></div></div>');
+};
 const orgaDlg = () => '<div class="modal"><form class="dlg" id="orgaform"><h2>Accès organisateur</h2><p>Pour modifier le tableau, placer ou retirer n’importe qui.</p><label class="f" for="f-ocode">Code du cadenas</label><input class="txt" id="f-ocode" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8" required>'.concat(API ? "" : '<p class="aide2">Version d’essai : n’importe quel code fonctionne.</p>', '<p class="msg" id="omsg" role="status"></p><div class="acts"><button type="button" class="ghostbtn" id="cancel">Annuler</button><button class="bigbtn">Entrer</button></div></form></div>');
-const aideBen = () => '<div class="modal"><div class="dlg"><h2>Comment ça marche ?</h2><ul class="aidelst"><li><span class="ai">👤</span><span>Touche ton prénom une fois : ton téléphone s’en souvient.</span></li><li><span class="ai">➕</span><span>Touche « + Moi » dans une case libre pour t’inscrire.</span></li><li><span class="ai">📅</span><span>Ajoute le créneau à ton agenda pour recevoir un rappel la veille et une heure avant.</span></li><li><span class="ai">↩</span><span>Un empêchement ? « Me retirer » libère ta place.</span></li></ul><div class="acts"><button class="bigbtn" id="cancel">Compris</button></div></div></div>';
+const aideBen = () => '<div class="modal"><div class="dlg"><h2>Comment ça marche ?</h2><ul class="aidelst"><li><span class="ai">👤</span><span>Touche ton prénom une fois : ton téléphone s’en souvient.</span></li><li><span class="ai">➕</span><span>Touche « Je m’inscris » dans une case libre pour t’inscrire.</span></li><li><span class="ai">📅</span><span>Ajoute le créneau à ton agenda pour recevoir un rappel la veille et une heure avant.</span></li><li><span class="ai">↩</span><span>Un empêchement ? « Me retirer » libère ta place.</span></li></ul><div class="acts"><button class="bigbtn" id="cancel">Compris</button></div></div></div>';
 function heures(q) {
   const hs = [];
   String(q.s && q.s.hours || "").replace(/(\d{1,2})\s*(?:h|:)\s*(\d{2})?/gi, (_, h, mi) => {
@@ -661,7 +665,7 @@ function choisirMoi(id) {
   modal = null;
   if (k) return inscrire(k);
   render();
-  status("Bonjour " + mName(id) + " ! Touche « + Moi » dans une case libre.");
+  status("Bonjour " + mName(id) + " ! Touche « Je m’inscris » dans une case libre.");
 }
 function printHTML() {
   let t = '<div class="print"><h1>'.concat(esc(S.title)).concat(S.sub ? " – " + esc(S.sub) : "", "</h1><table><thead><tr><th>Jour</th><th>Créneau</th><th>Horaires</th>").concat(S.shops.map((b) => "<th>".concat(esc(b.name), "</th>")).join(""), "</tr></thead><tbody>");
@@ -791,9 +795,14 @@ root.addEventListener("click", (e) => {
     if (id === "aide") return ouvrir(orga ? aideDlg : aideBen);
     if (b.dataset.moi) return inscrire(b.dataset.moi);
     if (b.dataset.quit) {
-      const k = b.dataset.quit, me = moiOk();
+      if (!moiOk()) return;
+      return ouvrir(quitDlg(b.dataset.quit));
+    }
+    if (b.dataset.quitok) {
+      const k = b.dataset.quitok, me = moiOk();
       if (!me) return;
       const q = quand(k);
+      modal = null;
       commit(() => retirer(me, k));
       return status("Tu es retiré(e) : " + q.txt + ".");
     }
