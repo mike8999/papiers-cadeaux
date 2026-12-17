@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Papiers cadeaux – So Caval</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2f5a24"><link rel="apple-touch-icon" href="logo-socaval.png"><link rel="icon" href="favicon.ico">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#b88b5a"><link rel="apple-touch-icon" href="logo-socaval.png"><link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
 <style>
 /* Même famille que « Répartition des postes » : plateau de feutre vert, jetons crème qu'on pose dans les cases du planning. */
 :root{--felt1:#5b8a3f;--felt2:#2f5224;--felt3:#24411b;--card:#f4efdc;--ink:#2b2a22;--gold1:#ffe27a;--gold2:#e2a826;--line:rgba(255,255,240,.35);--red:#ff9a8a;
 --hand:"Segoe Print","Comic Neue","Comic Sans MS","Chalkboard SE",cursive}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{background:var(--felt3)}
+html{background:#a87c4f}
 body{margin:0;min-height:100vh;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fffbea;overflow-x:hidden;
-background:radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.10),transparent 60%),repeating-radial-gradient(circle at 20% 30%,rgba(0,0,0,.035) 0 2px,transparent 2px 5px),linear-gradient(160deg,var(--felt1),var(--felt2) 70%,var(--felt3));background-attachment:fixed}
+background:radial-gradient(circle at 14px 14px,rgba(255,255,255,.6) 2.6px,transparent 3.6px) 0 0/46px 46px,radial-gradient(circle at 37px 37px,rgba(170,30,42,.5) 2px,transparent 3px) 0 0/46px 46px,repeating-linear-gradient(17deg,rgba(90,55,20,.06) 0 1px,transparent 1px 6px),repeating-linear-gradient(-63deg,rgba(255,240,210,.07) 0 1px,transparent 1px 9px),linear-gradient(160deg,#d4ae80,#c09363 55%,#a87c4f);background-attachment:fixed}
 button,input,select{font:inherit;color:inherit}
 .wrap{width:min(1120px,100%);margin:auto;padding:14px 12px 60px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
 .title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -23,16 +23,16 @@ button,input,select{font:inherit;color:inherit}
 .tb.on{background:linear-gradient(var(--gold1),var(--gold2));color:#3a2a00;border-color:#fff3b8}
 .tb:disabled{opacity:.35;cursor:default}
 .sub{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 8px}
-.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.22);border:0;border-radius:8px;padding:4px 10px;font:600 15px system-ui,sans-serif;white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(70,38,12,.78);border:0;border-radius:8px;padding:4px 10px;font:600 15px system-ui,sans-serif;white-space:nowrap}
 .badge b{color:var(--gold1);font-size:19px}.badge.warn{background:rgba(120,30,15,.55);cursor:pointer}.badge.warn b{color:#ffd2c7}
 .badge.on{outline:2px solid var(--gold1)}
 .bigbtn{background:linear-gradient(var(--gold1),var(--gold2));color:#3a2a00;border:0;border-radius:12px;padding:10px 18px;font-weight:700;box-shadow:0 3px 0 #9b6f10;min-height:44px;cursor:pointer}
 .bigbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #9b6f10}
 .ghostbtn{background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:12px;padding:9px 16px;min-height:44px;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold1);outline-offset:2px}
-.status{font-size:14px;min-height:20px;margin:0 0 8px}.status.warn{color:#ffd2c7;font-weight:600}
-.essai{background:rgba(0,0,0,.25);border:1px dashed var(--line);border-radius:10px;padding:6px 10px;font-size:14px;margin:0 0 10px}
-.bench{position:-webkit-sticky;position:sticky;top:0;z-index:10;background:rgba(36,65,27,.95);border:2px solid var(--line);border-radius:16px;padding:8px 10px;margin-bottom:12px;box-shadow:0 8px 20px rgba(0,0,0,.25);max-height:42vh;overflow:auto}
+.status{font-size:14px;min-height:20px;margin:0 0 8px;color:#3a1d08;font-weight:600}.status.warn{color:#8e1522}
+.essai{background:rgba(70,38,12,.78);border:1px dashed var(--line);border-radius:10px;padding:6px 10px;font-size:14px;margin:0 0 10px}
+.bench{position:-webkit-sticky;position:sticky;top:0;z-index:10;background:rgba(22,64,42,.97);border:2px solid var(--line);border-radius:16px;padding:8px 10px;margin-bottom:12px;box-shadow:0 8px 20px rgba(0,0,0,.25);max-height:42vh;overflow:auto}
 .bench.hot{border-color:var(--gold1);box-shadow:0 0 0 3px rgba(255,226,122,.4)}
 .bench h2,.chap h2{font:700 18px var(--hand);margin:0 0 6px;display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;align-items:baseline}
 .bench h2 small{font:400 13px system-ui;opacity:.8}
@@ -48,7 +48,7 @@ button,input,select{font:inherit;color:inherit}
 .addm{border:2px dashed var(--line);background:none;border-radius:9px;min-height:38px;padding:4px 12px;cursor:pointer;font-weight:600}
 .tip{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:rgba(0,0,0,.25);border-radius:12px;padding:6px 10px;font-size:14px;margin-top:8px}
 .lnk{background:none;border:0;color:var(--gold1);font:600 14px system-ui;cursor:pointer;padding:8px 4px;min-height:40px;margin-left:auto}
-.chap{background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:16px;padding:10px 10px 12px;margin-bottom:12px}
+.chap{position:relative;background:rgba(22,64,42,.9);border:1px solid var(--line);box-shadow:0 6px 16px rgba(60,0,10,.35);border-radius:16px;padding:10px 10px 12px;margin-bottom:12px}
 .chap h2::first-letter{text-transform:uppercase}
 .gwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .g{display:grid;gap:6px}
@@ -65,11 +65,14 @@ button,input,select{font:inherit;color:inherit}
 .cell.moi{box-shadow:inset 0 0 0 2px var(--gold1)}
 .cell.hot{border-color:var(--gold1);border-style:solid;background:rgba(255,226,122,.25)}
 .cell.non{opacity:.45}
+.cell.ferme{cursor:not-allowed;border:2px solid rgba(255,255,255,.15);background:repeating-linear-gradient(135deg,rgba(0,0,0,.28) 0 8px,rgba(0,0,0,.12) 8px 16px);display:flex;align-items:center;justify-content:center;padding:6px}
+.cell.ferme .libre{font-style:normal;opacity:.75;font-weight:600}
+.ouv{border-collapse:collapse;margin:4px 0 10px;font-size:14px;width:100%}.ouv th,.ouv td{padding:4px 6px;text-align:center;border-bottom:1px solid rgba(255,255,255,.12)}.ouv th:first-child,.ouv td:first-child{text-align:left}.ouv input{width:24px;height:24px}.ouvj{font-weight:700;margin-top:8px}
 body.selecting .cell:not(.non):not(.moi){border-color:rgba(255,226,122,.7)}
 body.locked .x,body.locked .addm,body.locked #edit,body.locked #undo{display:none!important}
 body.locked .jeton{cursor:default}
 .modal{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;z-index:200;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;padding:20px 10px;overflow:auto}
-.dlg{background:#2f5224;border:2px solid var(--line);border-radius:18px;padding:16px;width:min(520px,100%);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.dlg{background:#16402a;border:2px solid var(--line);border-radius:18px;padding:16px;width:min(520px,100%);box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .dlg.wide{width:min(720px,100%)}
 .dlg h2{font:700 22px var(--hand);margin:0 0 10px}
 .dlg h3{font:700 16px system-ui;margin:16px 0 6px;color:var(--gold1);display:flex;justify-content:space-between;align-items:center}
@@ -78,10 +81,29 @@ body.locked .jeton{cursor:default}
 .f{display:block;font-size:14px;margin:8px 0 4px;opacity:.9}
 .row{display:flex;gap:6px;align-items:center;margin-bottom:6px}
 .row .txt{flex:1}.row .n{flex:0 0 74px}.row .h{flex:0 0 110px}
+.vit{flex:none;display:flex;align-items:center;gap:4px;font-size:14px;white-space:nowrap}.vit input{width:22px;height:22px}
+textarea.txt{font:inherit;resize:vertical}
 .del{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(120,30,15,.4);cursor:pointer}
 .add{border:1px dashed var(--line);background:none;border-radius:10px;padding:6px 12px;cursor:pointer;min-height:40px;font-weight:600}
 .msg{min-height:20px;font-size:14px;color:#ffd2c7}
 .aidelst{list-style:none;padding:0;margin:0}.aidelst li{display:flex;gap:10px;margin:8px 0}.aidelst .ai{flex:0 0 30px;text-align:center;font-size:20px}
+/* ruban doré en travers de l'en-tête, comme sur un paquet */
+.title{position:relative;z-index:0;padding:10px 0}
+.title::before{content:"";position:absolute;left:-12px;right:-12px;top:50%;height:20px;margin-top:-10px;background:linear-gradient(#e0505b,#b3202e 55%,#86131f);box-shadow:0 2px 5px rgba(0,0,0,.3);z-index:-1;opacity:.9}
+.title .tcol{background:rgba(110,20,28,.92);border-radius:14px;padding:4px 12px;flex:0 1 auto}
+.title .tools{margin-left:auto;background:rgba(110,20,28,.92);border-radius:14px;padding:4px}
+.appel{position:relative;background:linear-gradient(150deg,#fffaf0,#fff1d2);color:#4a1010;border-radius:18px;padding:14px 16px 12px;margin:6px 0 12px;box-shadow:0 8px 22px rgba(60,0,10,.4);border:3px solid #fff7dc;overflow:hidden}
+.appel::after{content:"🎀";position:absolute;right:10px;top:4px;font-size:34px}
+.appel{border-color:#b3202e}.appel h2{font:700 clamp(21px,4.2vw,30px)/1.15 var(--hand);margin:0 44px 6px 0;color:#9e1b2a}
+.appel p{margin:0 0 8px;font-size:15.5px}
+.appel .go{display:flex;flex-wrap:wrap;gap:8px}
+.appel .go button{border:0;border-radius:12px;padding:8px 14px;min-height:44px;font-weight:700;background:#9e1b2a;color:#fff;cursor:pointer;box-shadow:0 3px 0 #5e0d17}
+.appel .go button small{display:block;font-weight:500;font-size:12.5px;opacity:.9}
+.chap.vitrine{border:3px solid #ff5a66;box-shadow:0 0 0 3px rgba(255,226,122,.35),0 8px 20px rgba(60,0,10,.4)}
+.vbadge{display:inline-block;background:linear-gradient(var(--gold1),var(--gold2));color:#4a1010;border-radius:8px;padding:2px 9px;font:700 13px system-ui}
+.days{display:grid;grid-template-columns:1fr;gap:0 12px}
+@media (min-width:900px){.days{grid-template-columns:1fr 1fr}.days .chap{margin-bottom:12px}}
+@media (min-width:600px) and (max-width:899px){.cell{min-height:72px}.jeton.mini{font-size:15px}}
 .print{display:none}
 @media (max-width:520px){.lab{font-size:12px;padding:4px}.gh{font-size:12px}.jeton.mini{font-size:13px}}
 @media print{
@@ -129,11 +151,20 @@ const shop=id=>S.shops.find(b=>b.id===id);
 const cell=k=>S.cells[k]||[];
 function parts(k){const p=k.split('|');return {d:p[0],s:p[1],b:p[2]}}
 function valid(k){const p=parts(k);return S.days.some(x=>x.id===p.d)&&S.slots.some(x=>x.id===p.s)&&S.shops.some(x=>x.id===p.b)}
-function cleanCells(){const ids=new Set(S.members.map(m=>m.id));for(const k in S.cells){if(!valid(k)){delete S.cells[k];continue}S.cells[k]=S.cells[k].filter(i=>ids.has(i));if(!S.cells[k].length)delete S.cells[k]}}
+const ferme=k=>!!(S.fermes&&S.fermes[k]);
+function cleanCells(){S.fermes=S.fermes||{};for(const k in S.fermes)if(!valid(k)||!S.fermes[k])delete S.fermes[k];for(const k in S.fermes)delete S.cells[k];const ids=new Set(S.members.map(m=>m.id));for(const k in S.cells){if(!valid(k)){delete S.cells[k];continue}S.cells[k]=S.cells[k].filter(i=>ids.has(i));if(!S.cells[k].length)delete S.cells[k]}}
 /* même personne dans deux magasins au même créneau */
 function conflits(){const out=[];for(const d of S.days)for(const s of S.slots){const seen={};for(const b of S.shops)for(const id of cell(K(d.id,s.id,b.id))){if(seen[id])out.push({id,d,s,a:seen[id],b});else seen[id]=b}}return out}
-function stats(){let n=0,vides=0,pleines=0;const trop=[];for(const d of S.days)for(const s of S.slots)for(const b of S.shops){n++;const c=cell(K(d.id,s.id,b.id)).length;if(!c)vides++;if(c>=b.max)pleines++;if(c>b.max)trop.push({d,s,b,c})}
+function stats(){let n=0,vides=0,pleines=0;const trop=[];for(const d of S.days)for(const s of S.slots)for(const b of S.shops){if(ferme(K(d.id,s.id,b.id)))continue;n++;const c=cell(K(d.id,s.id,b.id)).length;if(!c)vides++;if(c>=b.max)pleines++;if(c>b.max)trop.push({d,s,b,c})}
   return {n,vides,pleines,trop,conf:conflits()}}
+const VIT=['2026-12-19','2026-12-23'];
+const vitrine=d=>d.vit!==undefined?!!d.vit:VIT.indexOf(d.date)>=0;
+const APPEL_T='On a besoin de vous, samedi et mercredi !',APPEL_X='Pendant les fêtes, des centaines de clients passent devant notre stand chez **Maison du Monde**. Chaque paquet emballé avec le sourire, c\'est la **vitrine des écuries Caval Jump** : on fait connaître nos chevaux, nos cours et notre association. Ces jours-là, l\'affluence est au maximum : plus on est nombreux, plus on rayonne.';
+const gras=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+function placesLibres(d){let n=0;const mdm=S.shops.filter(b=>/maison du monde/i.test(b.name)),L=mdm.length?mdm:S.shops;for(const s of S.slots)for(const b of L)if(!ferme(K(d.id,s.id,b.id)))n+=Math.max(0,b.max-cell(K(d.id,s.id,b.id)).length);return n}
+function appelHTML(){const V=days().filter(vitrine);if(!V.length)return '';
+  return `<section class="appel" aria-label="Appel aux bénévoles"><h2>${esc((S.appel&&S.appel.titre)||APPEL_T)}</h2><p>${gras((S.appel&&S.appel.texte)||APPEL_X)}</p>
+  <div class="go">${V.map(d=>{const n=placesLibres(d);return `<button type="button" data-go="${d.id}">⭐ ${esc(fday(d.date))}<small>${n?n+' place'+(n>1?'s':'')+' à prendre':'Complet, merci !'}</small></button>`}).join('')}</div></section>`}
 function countOf(id){let n=0;for(const k in S.cells)if(valid(k)&&S.cells[k].indexOf(id)>=0)n++;return n}
 const kLabel=k=>{const p=parts(k),d=S.days.find(x=>x.id===p.d),s=S.slots.find(x=>x.id===p.s),b=shop(p.b);return (d?fday(d.date):'')+' '+(s?s.name.toLowerCase():'')+' ('+(b?b.name:'')+')'};
 
@@ -143,6 +174,7 @@ function status(t,w){msg={t:t||'',w:!!w};const el=$('#status');if(el){el.textCon
 function placer(id,from,to){
   if(from===to)return '';
   if(!valid(to))return 'Case introuvable.';
+  if(ferme(to))return 'Ce créneau est fermé : personne ne peut s’y inscrire.';
   const c=cell(to),b=shop(parts(to).b);
   if(c.indexOf(id)>=0)return mName(id)+' est déjà dans cette case.';
   if(c.length>=b.max)return 'Case pleine : '+b.max+' personne'+(b.max>1?'s':'')+' au plus à '+b.name+'.';
@@ -196,6 +228,7 @@ function render(){
   ${!API?'<p class="essai">Mode essai : les noms sont enregistrés sur cet appareil seulement, tant que le serveur n’est pas relié.</p>':''}
   <div class="status ${msg.w?'warn':''}" id="status" role="status">${esc(msg.t)}</div>`;
   if(alertOnly&&alertes)h+=`<div class="chap"><h2>Alertes</h2>${st.trop.map(t=>`<p>🔴 ${esc(fday(t.d.date))}, ${esc(t.s.name.toLowerCase())} – ${esc(t.b.name)} : ${t.c} personnes pour ${t.b.max} places.</p>`).join('')}${st.conf.map(c=>`<p>🔴 ${esc(mName(c.id))} est à la fois à ${esc(c.a.name)} et à ${esc(c.b.name)} le ${esc(fday(c.d.date))} (${esc(c.s.name.toLowerCase())}).</p>`).join('')}</div>`;
+  h+=appelHTML();
   /* banc de l'équipe */
   h+=`<section class="bench" id="bench" aria-label="Équipe"><h2>Équipe <small>${S.locked?'Tableau verrouillé':'Glisse un nom dans une case, ou touche le nom puis la case'}</small></h2><div class="jetons">`;
   for(const m of S.members)h+=`<span class="jeton ${sel&&sel.id===m.id&&sel.from==='bench'?'sel':''}" data-j="${m.id}" data-from="bench" tabindex="0" role="button" aria-label="${esc(m.name)}, ${pl(countOf(m.id),'créneau').replace('créneaus','créneaux')}">${esc(m.name)}<small title="créneaux">${countOf(m.id)}</small></span>`;
@@ -204,21 +237,24 @@ function render(){
   h+=`</section>`;
   /* planning : un bloc par jour */
   const cols=`grid-template-columns:minmax(78px,.55fr) repeat(${S.shops.length},minmax(${S.shops.length>2?130:0}px,1fr))`;
-  for(const d of days()){
-    h+=`<section class="chap"><h2>${esc(fday(d.date))}</h2><div class="gwrap"><div class="g" style="${cols}"><div></div>${S.shops.map(b=>`<div class="gh">${esc(b.name)}<small>${b.max} max</small></div>`).join('')}`;
+  h+='<div class="days">';
+  for(const d of days()){const vt=vitrine(d);
+    h+=`<section class="chap ${vt?'vitrine':''}" id="jour-${d.id}"><h2>${esc(fday(d.date))}${vt?'<span class="vbadge">⭐ Jour vitrine Caval Jump</span>':''}</h2><div class="gwrap"><div class="g" style="${cols}"><div></div>${S.shops.map(b=>`<div class="gh">${esc(b.name)}<small>${b.max} max</small></div>`).join('')}`;
     for(const s of S.slots){
       h+=`<div class="lab"><b>${esc(s.name)}</b><small>${esc(s.hours)}</small></div>`;
       for(const b of S.shops){const k=K(d.id,s.id,b.id),c=cell(k),n=c.length;
+        if(ferme(k)){h+=`<div class="cell ferme" data-k="${k}" aria-label="${esc(fday(d.date)+', '+s.name+', '+b.name+' : fermé')}"><span class="libre">🚫 Fermé</span></div>`;continue}
         let cls=n>b.max?'trop':n&&n>=b.max?'pleine':'';
         if(sel){if(c.indexOf(sel.id)>=0)cls+=' moi';else if(n>=b.max||S.shops.some(o=>o.id!==b.id&&K(d.id,s.id,o.id)!==sel.from&&cell(K(d.id,s.id,o.id)).indexOf(sel.id)>=0))cls+=' non'}
         h+=`<div class="cell ${cls}" data-k="${k}" tabindex="0" role="button" aria-label="${esc(fday(d.date)+', '+s.name+', '+b.name+' : '+(n?c.map(mName).join(', '):'libre'))}"><div class="cj">${c.map(id=>`<span class="jeton mini ${conf.has(id+'|'+d.id+'|'+s.id)?'conf':''} ${sel&&sel.id===id&&sel.from===k?'sel':''}" data-j="${id}" data-from="${k}" tabindex="0" role="button">${esc(mName(id))}<button class="x" data-x="${id}" aria-label="Retirer ${esc(mName(id))}">✕</button></span>`).join('')}${n?'':'<span class="libre">libre</span>'}</div><span class="cnt">${n}/${b.max}</span></div>`}}
     h+=`</div></div></section>`}
+  h+='</div>';
   if(!S.days.length)h+=`<p>Aucun jour : touche ✏️ pour en ajouter.</p>`;
   h+=printHTML()+(modal?modal():'');
   $('#app').innerHTML=h;window.scrollTo(0,sc);if($('#bench'))$('#bench').scrollTop=bs}
 
 function printHTML(){let t=`<div class="print"><h1>${esc(S.title)}${S.sub?' – '+esc(S.sub):''}</h1><table><thead><tr><th>Jour</th><th>Créneau</th><th>Horaires</th>${S.shops.map(b=>`<th>${esc(b.name)}</th>`).join('')}</tr></thead><tbody>`;
-  for(const d of days())S.slots.forEach((s,i)=>{t+=`<tr>${i?'':`<td rowspan="${S.slots.length}"><b>${esc(fday(d.date))}</b></td>`}<td>${esc(s.name)}</td><td>${esc(s.hours)}</td>${S.shops.map(b=>{const c=cell(K(d.id,s.id,b.id));return c.length?`<td>${esc(c.map(mName).join(', '))}</td>`:'<td class="vide">—</td>'}).join('')}</tr>`});
+  for(const d of days())S.slots.forEach((s,i)=>{t+=`<tr>${i?'':`<td rowspan="${S.slots.length}"><b>${esc(fday(d.date))}</b></td>`}<td>${esc(s.name)}</td><td>${esc(s.hours)}</td>${S.shops.map(b=>{const c=cell(K(d.id,s.id,b.id));if(ferme(K(d.id,s.id,b.id)))return '<td class="vide">Fermé</td>';return c.length?`<td>${esc(c.map(mName).join(', '))}</td>`:'<td class="vide">—</td>'}).join('')}</tr>`});
   return t+`</tbody></table></div>`}
 
 /* ---------- Fenêtres ---------- */
@@ -240,9 +276,13 @@ function editDlg(){const r=(sec,i,inner)=>`<div class="row">${inner}<button type
   return `<div class="modal"><form class="dlg wide" id="editform"><h2>✏️ Modifier le tableau</h2>
   <label class="f" for="e-t">Titre</label><input class="txt" id="e-t" data-ed="title" value="${esc(D.title)}" maxlength="60">
   <label class="f" for="e-s">Sous-titre</label><input class="txt" id="e-s" data-ed="sub" value="${esc(D.sub||'')}" maxlength="80">
+  <h3>Appel aux bénévoles</h3><label class="f" for="e-at">Titre</label><input class="txt" id="e-at" data-ed="appel.titre" value="${esc(D.appel.titre)}" maxlength="80">
+  <label class="f" for="e-ax">Texte <small>(entoure un mot de ** pour le mettre en gras)</small></label><textarea class="txt" id="e-ax" data-ed="appel.texte" rows="5" maxlength="600">${esc(D.appel.texte)}</textarea>
   <h3>Magasins <small style="font-weight:400;color:#fffbea">nom · max par case</small></h3>${D.shops.map((b,i)=>r('shops',i,`<input class="txt" data-ed="shops.${i}.name" value="${esc(b.name)}" aria-label="Magasin" maxlength="40" required><input class="txt n" type="number" min="1" max="20" inputmode="numeric" data-ed="shops.${i}.max" value="${b.max}" aria-label="Nombre maximum par case">`)).join('')}<button type="button" class="add" data-add="shops">+ Magasin</button>
-  <h3>Jours</h3>${D.days.map((d,i)=>r('days',i,`<input class="txt" type="date" data-ed="days.${i}.date" value="${esc(d.date)}" aria-label="Date" required>`)).join('')}<button type="button" class="add" data-add="days">+ Jour</button>
+  <h3>Jours</h3>${D.days.map((d,i)=>r('days',i,`<input class="txt" type="date" data-ed="days.${i}.date" value="${esc(d.date)}" aria-label="Date" required><label class="vit"><input type="checkbox" data-vit="${i}" ${vitrine(d)?'checked':''}> ⭐ vitrine</label>`)).join('')}<button type="button" class="add" data-add="days">+ Jour</button>
   <h3>Créneaux <small style="font-weight:400;color:#fffbea">nom · horaires</small></h3>${D.slots.map((s,i)=>r('slots',i,`<input class="txt" data-ed="slots.${i}.name" value="${esc(s.name)}" aria-label="Créneau" maxlength="30" required><input class="txt h" data-ed="slots.${i}.hours" value="${esc(s.hours)}" aria-label="Horaires" maxlength="20">`)).join('')}<button type="button" class="add" data-add="slots">+ Créneau</button>
+  <h3>Créneaux ouverts <small style="font-weight:400;color:#fffbea">décoche pour fermer</small></h3><p style="font-size:14px;opacity:.85;margin:0">Un créneau fermé ne peut recevoir personne ; les noms déjà inscrits y sont retirés à l’enregistrement.</p>
+  ${D.days.slice().sort((a,b)=>a.date<b.date?-1:1).map(d=>`<div class="ouvj">${esc(fday(d.date))}</div><table class="ouv"><tr><th></th>${D.shops.map(b=>`<th>${esc(b.name||'?')}</th>`).join('')}</tr>${D.slots.map(sl=>`<tr><td>${esc(sl.name||'?')}</td>${D.shops.map(b=>{const k=K(d.id,sl.id,b.id);return `<td><input type="checkbox" data-ouv="${k}" ${D.fermes[k]?'':'checked'} aria-label="${esc(fday(d.date)+' '+sl.name+' '+b.name)} ouvert"></td>`}).join('')}</tr>`).join('')}</table>`).join('')}
   <h3>Équipe</h3>${D.members.map((m,i)=>r('members',i,`<input class="txt" data-ed="members.${i}.name" value="${esc(m.name)}" aria-label="Nom" maxlength="40" required>`)).join('')}<button type="button" class="add" data-add="members">+ Personne</button>
   <p style="font-size:14px;opacity:.85">Supprimer un magasin, un jour, un créneau ou une personne libère les cases concernées.</p>
   <div class="acts"><button type="button" class="ghostbtn" id="cancel">Annuler</button><button class="bigbtn">Enregistrer</button></div></form></div>`}
@@ -261,7 +301,7 @@ function xlsx(){const x=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').
   const sheet=(rows,w,head,merges)=>`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="${head}" topLeftCell="A${head+1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${w.map((v,i)=>`<col min="${i+1}" max="${i+1}" width="${v}" customWidth="1"/>`).join('')}</cols><sheetData>${rows.map((r,i)=>`<row r="${i+1}">${r.map((v,j)=>cellX(v,i+1,j,i===0?3:i===head-1?1:2)).join('')}</row>`).join('')}</sheetData>${merges.length?`<mergeCells count="${merges.length}">${merges.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>`:''}</worksheet>`;
   const titre=S.title+(S.sub?' – '+S.sub:''),n=S.slots.length;
   const s1=[[titre],['Jour','Créneau','Horaires',...S.shops.map(b=>b.name)]],m1=[];
-  days().forEach(d=>{const r0=s1.length+1;S.slots.forEach((s,i)=>s1.push([i?'':fday(d.date),s.name,s.hours,...S.shops.map(b=>cell(K(d.id,s.id,b.id)).map(mName).join(', '))]));if(n>1)m1.push(`A${r0}:A${r0+n-1}`)});
+  days().forEach(d=>{const r0=s1.length+1;S.slots.forEach((s,i)=>s1.push([i?'':fday(d.date),s.name,s.hours,...S.shops.map(b=>ferme(K(d.id,s.id,b.id))?'Fermé':cell(K(d.id,s.id,b.id)).map(mName).join(', '))]));if(n>1)m1.push(`A${r0}:A${r0+n-1}`)});
   const s2=[[titre],['Personne','Nombre de créneaux','Créneaux']];
   for(const m of S.members){const L=[];for(const d of days())for(const s of S.slots)for(const b of S.shops)if(cell(K(d.id,s.id,b.id)).indexOf(m.id)>=0)L.push(fday(d.date)+' '+s.name.toLowerCase()+' ('+s.hours+') – '+b.name);s2.push([m.name,L.length,L.join('\n')])}
   const ws=['Planning','Par personne'];
@@ -287,10 +327,11 @@ root.addEventListener('click',e=>{const t=e.target;
     if(id==='doprint'){fermer();return setTimeout(()=>window.print(),50)}
     if(id==='doxlsx'){try{telecharger(xlsx(),fname());$('#xmsg').textContent='Fichier Excel téléchargé : '+fname()}catch(er){$('#xmsg').textContent='Export impossible : '+er.message}return}
     if(id==='lock'){if(!API)return status('Le cadenas fonctionnera une fois le serveur relié.',true);return ouvrir(lockDlg)}
-    if(id==='edit'){if(S.locked)return status(LOCKMSG,true);D=clone({title:S.title,sub:S.sub||'',shops:S.shops,days:S.days,slots:S.slots,members:S.members});return ouvrir(editDlg)}
+    if(id==='edit'){if(S.locked)return status(LOCKMSG,true);D=clone({appel:{titre:(S.appel&&S.appel.titre)||APPEL_T,texte:(S.appel&&S.appel.texte)||APPEL_X},fermes:S.fermes||{},title:S.title,sub:S.sub||'',shops:S.shops,days:S.days,slots:S.slots,members:S.members});return ouvrir(editDlg)}
     if(id==='addm')return ouvrir(nomDlg);
     if(id==='unsel'){sel=null;return render()}
-    if(id==='undo'){if(!hist.length)return;const prev=hist.pop();sel=null;return commit(()=>{const p=JSON.parse(prev);S.cells=p.cells;S.members=p.members;S.shops=p.shops;S.days=p.days;S.slots=p.slots;S.title=p.title;S.sub=p.sub;cleanCells();return ''},true)}
+    if(id==='undo'){if(!hist.length)return;const prev=hist.pop();sel=null;return commit(()=>{const p=JSON.parse(prev);S.cells=p.cells;S.members=p.members;S.shops=p.shops;S.days=p.days;S.slots=p.slots;S.title=p.title;S.sub=p.sub;S.appel=p.appel;S.fermes=p.fermes;cleanCells();return ''},true)}
+    if(b.dataset.go){const el=document.getElementById('jour-'+b.dataset.go),bn=$('#bench');if(el)window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-(bn?bn.offsetHeight+10:0));return}
     if(id==='alertes'){alertOnly=!alertOnly;return render()}
     if(b.dataset.del){const p=b.dataset.del.split('.');D[p[0]].splice(+p[1],1);return render()}
     if(b.dataset.add){const a=b.dataset.add;
@@ -306,10 +347,11 @@ root.addEventListener('click',e=>{const t=e.target;
   if(c&&sel){const s=sel;sel=null;return commit(()=>placer(s.id,s.from,c.dataset.k))}
   if(t.closest('#bench')&&sel&&sel.from!=='bench'){const s=sel;sel=null;return commit(()=>retirer(s.id,s.from))}
 });
+root.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.vit!=null&&D)D.days[+el.dataset.vit].vit=el.checked;if(el.dataset&&el.dataset.ouv&&D){if(el.checked)delete D.fermes[el.dataset.ouv];else D.fermes[el.dataset.ouv]=true}});
 root.addEventListener('input',e=>{const el=e.target;if(!el.dataset||!el.dataset.ed||!D)return;const p=el.dataset.ed.split('.');let o=D;for(let i=0;i<p.length-1;i++)o=o[p[i]];const f=p[p.length-1];o[f]=f==='max'?Math.max(1,Math.min(20,parseInt(el.value,10)||1)):el.value});
 root.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
   if(f.id==='nomform'){const n=$('#f-nom').value.trim();if(!n)return;modal=null;return commit(()=>{S.members.push({id:uid('m'),name:n});return ''})}
-  if(f.id==='editform'){const E=clone(D);E.title=E.title.trim()||'Papiers cadeaux';E.sub=E.sub.trim();
+  if(f.id==='editform'){const E=clone(D);E.title=E.title.trim()||'Papiers cadeaux';E.appel={titre:E.appel.titre.trim(),texte:E.appel.texte.trim()};E.sub=E.sub.trim();
     E.members=E.members.filter(m=>m.name.trim()).map(m=>(m.name=m.name.trim(),m));
     E.shops=E.shops.filter(b=>b.name.trim());E.slots=E.slots.filter(s=>s.name.trim());E.days=E.days.filter(d=>/^\d{4}-\d\d-\d\d$/.test(d.date));
     if(!E.shops.length||!E.slots.length)return status('Il faut au moins un magasin et un créneau.',true);

@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Papiers cadeaux – So Caval</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2f5a24"><link rel="apple-touch-icon" href="logo-socaval.png"><link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Même famille que « Répartition des postes » : plateau de feutre vert, jetons crème qu'on pose dans les cases du planning. */
+:root{--felt1:#5b8a3f;--felt2:#2f5224;--felt3:#24411b;--card:#f4efdc;--ink:#2b2a22;--gold1:#ffe27a;--gold2:#e2a826;--line:rgba(255,255,240,.35);--red:#ff9a8a;
+--hand:"Segoe Print","Comic Neue","Comic Sans MS","Chalkboard SE",cursive}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--felt3)}
+body{margin:0;min-height:100vh;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fffbea;overflow-x:hidden;
+background:radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.10),transparent 60%),repeating-radial-gradient(circle at 20% 30%,rgba(0,0,0,.035) 0 2px,transparent 2px 5px),linear-gradient(160deg,var(--felt1),var(--felt2) 70%,var(--felt3));background-attachment:fixed}
+button,input,select{font:inherit;color:inherit}
+.wrap{width:min(1120px,100%);margin:auto;padding:14px 12px 60px;padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+.title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:block;width:58px;height:55px;object-fit:contain;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.35);flex:none}
+.tcol{flex:1 1 200px}
+.ttl{font:700 clamp(26px,5vw,42px)/1.1 var(--hand);text-shadow:0 3px 0 rgba(0,0,0,.25);margin:0}
+.subt{opacity:.85;font-size:15px}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tb{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.2);font-size:20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0 10px}
+.tb.on{background:linear-gradient(var(--gold1),var(--gold2));color:#3a2a00;border-color:#fff3b8}
+.tb:disabled{opacity:.35;cursor:default}
+.sub{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 8px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.22);border:0;border-radius:8px;padding:4px 10px;font:600 15px system-ui,sans-serif;white-space:nowrap}
+.badge b{color:var(--gold1);font-size:19px}.badge.warn{background:rgba(120,30,15,.55);cursor:pointer}.badge.warn b{color:#ffd2c7}
+.badge.on{outline:2px solid var(--gold1)}
+.bigbtn{background:linear-gradient(var(--gold1),var(--gold2));color:#3a2a00;border:0;border-radius:12px;padding:10px 18px;font-weight:700;box-shadow:0 3px 0 #9b6f10;min-height:44px;cursor:pointer}
+.bigbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #9b6f10}
+.ghostbtn{background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:12px;padding:9px 16px;min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold1);outline-offset:2px}
+.status{font-size:14px;min-height:20px;margin:0 0 8px}.status.warn{color:#ffd2c7;font-weight:600}
+.essai{background:rgba(0,0,0,.25);border:1px dashed var(--line);border-radius:10px;padding:6px 10px;font-size:14px;margin:0 0 10px}
+.bench{position:-webkit-sticky;position:sticky;top:0;z-index:10;background:rgba(36,65,27,.95);border:2px solid var(--line);border-radius:16px;padding:8px 10px;margin-bottom:12px;box-shadow:0 8px 20px rgba(0,0,0,.25);max-height:42vh;overflow:auto}
+.bench.hot{border-color:var(--gold1);box-shadow:0 0 0 3px rgba(255,226,122,.4)}
+.bench h2,.chap h2{font:700 18px var(--hand);margin:0 0 6px;display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;align-items:baseline}
+.bench h2 small{font:400 13px system-ui;opacity:.8}
+.jetons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.jeton{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:4px 11px;border-radius:9px;background:var(--card);color:var(--ink);font:600 16px system-ui,sans-serif;box-shadow:0 3px 0 #b8ad8a,0 4px 8px rgba(0,0,0,.3);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;white-space:nowrap;border:2px solid transparent}
+.jeton small{font:600 12px system-ui;background:rgba(0,0,0,.08);border-radius:6px;padding:1px 5px}
+.jeton.sel{background:linear-gradient(145deg,var(--gold1),var(--gold2));color:#4a2c00;border-color:#fff3b8;box-shadow:0 3px 0 #9b6f10,0 0 14px rgba(255,214,90,.9)}
+.jeton.lift{opacity:.35}
+.jeton.conf{border-color:#d2402b;background:#ffd9d2}
+.jeton.mini{min-height:32px;font-size:14px;padding:2px 4px 2px 9px;box-shadow:0 2px 0 #b8ad8a;gap:2px}
+.jeton .x{border:0;background:none;color:#7a2a1c;font-size:14px;width:28px;height:28px;border-radius:6px;cursor:pointer;padding:0;line-height:1}
+.ghost{position:fixed;left:0;top:0;z-index:100;pointer-events:none;box-shadow:0 10px 24px rgba(0,0,0,.45)!important;opacity:.95}
+.addm{border:2px dashed var(--line);background:none;border-radius:9px;min-height:38px;padding:4px 12px;cursor:pointer;font-weight:600}
+.tip{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:rgba(0,0,0,.25);border-radius:12px;padding:6px 10px;font-size:14px;margin-top:8px}
+.lnk{background:none;border:0;color:var(--gold1);font:600 14px system-ui;cursor:pointer;padding:8px 4px;min-height:40px;margin-left:auto}
+.chap{background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:16px;padding:10px 10px 12px;margin-bottom:12px}
+.chap h2::first-letter{text-transform:uppercase}
+.gwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.g{display:grid;gap:6px}
+.gh{font:700 14px system-ui;text-align:center;padding:2px 4px;opacity:.95;letter-spacing:.02em}
+.gh small{display:block;font-weight:400;opacity:.75;font-size:12px}
+.lab{display:flex;flex-direction:column;justify-content:center;padding:4px 6px;background:rgba(0,0,0,.18);border-radius:10px;font-size:14px}
+.lab small{opacity:.8}
+.cell{position:relative;min-height:66px;border:2px dashed var(--line);border-radius:12px;background:rgba(255,255,255,.07);padding:6px 6px 18px;cursor:pointer;transition:background .15s,border-color .15s}
+.cell .cj{display:flex;flex-wrap:wrap;gap:5px}
+.cell .cnt{position:absolute;right:7px;bottom:2px;font:600 12px system-ui;opacity:.8}
+.cell .libre{font-size:13px;opacity:.6;font-style:italic}
+.cell.pleine{border-style:solid;border-color:var(--gold2);background:rgba(255,226,122,.12)}
+.cell.trop{border-style:solid;border-color:#ff7a66;background:rgba(160,40,20,.35)}
+.cell.moi{box-shadow:inset 0 0 0 2px var(--gold1)}
+.cell.hot{border-color:var(--gold1);border-style:solid;background:rgba(255,226,122,.25)}
+.cell.non{opacity:.45}
+body.selecting .cell:not(.non):not(.moi){border-color:rgba(255,226,122,.7)}
+body.locked .x,body.locked .addm,body.locked #edit,body.locked #undo{display:none!important}
+body.locked .jeton{cursor:default}
+.modal{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;z-index:200;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;padding:20px 10px;overflow:auto}
+.dlg{background:#2f5224;border:2px solid var(--line);border-radius:18px;padding:16px;width:min(520px,100%);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.dlg.wide{width:min(720px,100%)}
+.dlg h2{font:700 22px var(--hand);margin:0 0 10px}
+.dlg h3{font:700 16px system-ui;margin:16px 0 6px;color:var(--gold1);display:flex;justify-content:space-between;align-items:center}
+.acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+.txt{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-height:44px;color-scheme:dark}
+.f{display:block;font-size:14px;margin:8px 0 4px;opacity:.9}
+.row{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.row .txt{flex:1}.row .n{flex:0 0 74px}.row .h{flex:0 0 110px}
+.del{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(120,30,15,.4);cursor:pointer}
+.add{border:1px dashed var(--line);background:none;border-radius:10px;padding:6px 12px;cursor:pointer;min-height:40px;font-weight:600}
+.msg{min-height:20px;font-size:14px;color:#ffd2c7}
+.aidelst{list-style:none;padding:0;margin:0}.aidelst li{display:flex;gap:10px;margin:8px 0}.aidelst .ai{flex:0 0 30px;text-align:center;font-size:20px}
+.print{display:none}
+@media (max-width:520px){.lab{font-size:12px;padding:4px}.gh{font-size:12px}.jeton.mini{font-size:13px}}
+@media print{
+  body{background:#fff!important;color:#000}
+  .wrap>*:not(.print),.modal{display:none!important}
+  .print{display:block}
+  .print h1{font:700 20px system-ui;margin:0 0 8px}
+  .print table{border-collapse:collapse;width:100%;font:12px system-ui}
+  .print th,.print td{border:1px solid #888;padding:5px 6px;text-align:left;vertical-align:top}
+  .print th{background:#ffe27a}
+  .print td.vide{color:#999}
+}
+</style>
+<script src="api.js"></script>
+</head><body>
+<div class="wrap" id="app"><p>Chargement…</p></div>
+<script>
+function modele() {
+  const m = ["Eva", "Parents Eva", "Lucia", "Alex", "Hanene"].map((n, i) => ({ id: "m" + (i + 1), name: n }));
+  const shops = [{ id: "b1", name: "Maison du Monde", max: 3 }, { id: "b2", name: "Cheval Pro", max: 3 }];
+  const days2 = ["2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24"].map((d, i) => ({ id: "d" + (i + 1), date: d }));
+  const slots = [{ id: "s1", name: "Matin", hours: "10 h – 12 h" }, { id: "s2", name: "Après-midi", hours: "14 h – 19 h" }];
+  const c = {}, put = (d, s, b, ids) => {
+    c[d + "|" + s + "|" + b] = ids;
+  };
+  put("d1", "s1", "b1", ["m1", "m2"]);
+  put("d1", "s2", "b1", ["m1", "m2"]);
+  put("d2", "s2", "b1", ["m1", "m2", "m3"]);
+  put("d4", "s1", "b1", ["m1", "m2"]);
+  put("d5", "s1", "b1", ["m1", "m2"]);
+  put("d5", "s2", "b2", ["m4", "m5"]);
+  return { title: "Papiers cadeaux", sub: "Emballage des cadeaux en magasin", locked: false, members: m, shops, days: days2, slots, cells: c };
+}
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const uid = (p) => p + Math.random().toString(36).slice(2, 8);
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const K = (d, s, b) => d + "|" + s + "|" + b;
+const pl = (n, w) => n + " " + w + (n > 1 ? "s" : "");
+const API = (window.API || "").trim();
+const LS = "papiers-cadeaux-etat";
+let S = null, etag = null, ready = false, offline = false, modal = null, sel = null, D = null, drag = null, hist = [], pending = [], sending = false, saveT = null, msg = { t: "", w: false }, msgT = null, alertOnly = false;
+const days = () => S.days.slice().sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+const fday = (iso) => {
+  const d = /* @__PURE__ */ new Date(iso + "T12:00");
+  return isNaN(d) ? iso : d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+};
+const mName = (id) => (S.members.find((m) => m.id === id) || {}).name || "?";
+const shop = (id) => S.shops.find((b) => b.id === id);
+const cell = (k) => S.cells[k] || [];
+function parts(k) {
+  const p = k.split("|");
+  return { d: p[0], s: p[1], b: p[2] };
+}
+function valid(k) {
+  const p = parts(k);
+  return S.days.some((x) => x.id === p.d) && S.slots.some((x) => x.id === p.s) && S.shops.some((x) => x.id === p.b);
+}
+function cleanCells() {
+  const ids = new Set(S.members.map((m) => m.id));
+  for (const k in S.cells) {
+    if (!valid(k)) {
+      delete S.cells[k];
+      continue;
+    }
+    S.cells[k] = S.cells[k].filter((i) => ids.has(i));
+    if (!S.cells[k].length) delete S.cells[k];
+  }
+}
+function conflits() {
+  const out = [];
+  for (const d of S.days) for (const s of S.slots) {
+    const seen = {};
+    for (const b of S.shops) for (const id of cell(K(d.id, s.id, b.id))) {
+      if (seen[id]) out.push({ id, d, s, a: seen[id], b });
+      else seen[id] = b;
+    }
+  }
+  return out;
+}
+function stats() {
+  let n = 0, vides = 0, pleines = 0;
+  const trop = [];
+  for (const d of S.days) for (const s of S.slots) for (const b of S.shops) {
+    n++;
+    const c = cell(K(d.id, s.id, b.id)).length;
+    if (!c) vides++;
+    if (c >= b.max) pleines++;
+    if (c > b.max) trop.push({ d, s, b, c });
+  }
+  return { n, vides, pleines, trop, conf: conflits() };
+}
+function countOf(id) {
+  let n = 0;
+  for (const k in S.cells) if (valid(k) && S.cells[k].indexOf(id) >= 0) n++;
+  return n;
+}
+const kLabel = (k) => {
+  const p = parts(k), d = S.days.find((x) => x.id === p.d), s = S.slots.find((x) => x.id === p.s), b = shop(p.b);
+  return (d ? fday(d.date) : "") + " " + (s ? s.name.toLowerCase() : "") + " (" + (b ? b.name : "") + ")";
+};
+function status(t, w) {
+  msg = { t: t || "", w: !!w };
+  const el = $("#status");
+  if (el) {
+    el.textContent = msg.t;
+    el.className = "status" + (msg.w ? " warn" : "");
+  }
+  clearTimeout(msgT);
+  if (t) msgT = setTimeout(() => status(""), 7e3);
+}
+function placer(id, from, to) {
+  if (from === to) return "";
+  if (!valid(to)) return "Case introuvable.";
+  const c = cell(to), b = shop(parts(to).b);
+  if (c.indexOf(id) >= 0) return mName(id) + " est déjà dans cette case.";
+  if (c.length >= b.max) return "Case pleine : " + b.max + " personne" + (b.max > 1 ? "s" : "") + " au plus à " + b.name + ".";
+  const p = parts(to);
+  for (const o of S.shops) {
+    if (o.id === p.b) continue;
+    const k = K(p.d, p.s, o.id);
+    if (k !== from && cell(k).indexOf(id) >= 0) return mName(id) + " est déjà à " + o.name + " sur ce créneau.";
+  }
+  if (from && from !== "bench" && S.cells[from]) {
+    S.cells[from] = S.cells[from].filter((i) => i !== id);
+    if (!S.cells[from].length) delete S.cells[from];
+  }
+  (S.cells[to] = S.cells[to] || []).push(id);
+  return "";
+}
+function retirer(id, from) {
+  if (S.cells[from]) {
+    S.cells[from] = S.cells[from].filter((i) => i !== id);
+    if (!S.cells[from].length) delete S.cells[from];
+  }
+  return "";
+}
+const LOCKMSG = "Tableau verrouillé : déverrouille-le avec le cadenas (code) pour modifier.";
+function commit(op, noHist) {
+  if (!ready) return status("Chargement en cours, patiente quelques secondes…", true);
+  if (offline) return status("Pas de connexion : consultation seulement pour le moment.", true);
+  if (S.locked) return status(LOCKMSG, true);
+  const avant = JSON.stringify(S), err = op();
+  if (err) {
+    S = JSON.parse(avant);
+    render();
+    return status(err, true);
+  }
+  if (!noHist) {
+    hist.push(avant);
+    if (hist.length > 30) hist.shift();
+  }
+  pending.push(op);
+  render();
+  clearTimeout(saveT);
+  saveT = setTimeout(envoyer, 350);
+}
+async function envoyer() {
+  if (sending || !pending.length) return;
+  if (!API) {
+    try {
+      localStorage.setItem(LS, JSON.stringify(S));
+    } catch (_) {
+    }
+    pending = [];
+    return;
+  }
+  sending = true;
+  const nb = pending.length;
+  try {
+    const r = await fetch(API, { method: "POST", headers: { "content-type": "text/plain;charset=utf-8" }, body: JSON.stringify({ state: S, etag }) });
+    const d = await r.json();
+    if (d.code === 409 && d.state) {
+      S = d.state;
+      etag = d.etag;
+      let perdu = 0;
+      for (const op of pending) {
+        const av = JSON.stringify(S), e = op();
+        if (e) {
+          S = JSON.parse(av);
+          perdu++;
+        }
+      }
+      sending = false;
+      if (perdu) status(perdu > 1 ? perdu + " gestes n’ont pas pu être appliqués : le tableau a changé entre-temps." : "Un geste n’a pas pu être appliqué : le tableau a changé entre-temps.", true);
+      render();
+      return envoyer();
+    }
+    if (d.code === 423 && d.state) {
+      S = d.state;
+      etag = d.etag;
+      pending = [];
+      sending = false;
+      hist = [];
+      render();
+      return status(LOCKMSG, true);
+    }
+    if (d.error) throw new Error(d.error);
+    etag = d.etag;
+    pending = pending.slice(nb);
+    cache();
+    sending = false;
+    if (pending.length) envoyer();
+  } catch (e) {
+    sending = false;
+    status("Enregistrement impossible (connexion ?) : nouvel essai dans 5 s…", true);
+    setTimeout(envoyer, 5e3);
+  }
+}
+function cache() {
+  try {
+    localStorage.setItem(LS, JSON.stringify(S));
+  } catch (_) {
+  }
+}
+async function charger(premier) {
+  if (!API) {
+    try {
+      S = JSON.parse(localStorage.getItem(LS));
+    } catch (_) {
+    }
+    if (!S || !S.days) S = modele();
+    ready = true;
+    render();
+    return;
+  }
+  try {
+    const r = await Promise.race([fetch(API, { cache: "no-store" }), new Promise((_, no) => setTimeout(() => no(new Error("délai")), 15e3))]);
+    const d = await r.json();
+    if (drag || sending || pending.length || modal) return;
+    if (!d.state) {
+      S = modele();
+      etag = null;
+      ready = true;
+      offline = false;
+      render();
+      pending.push(() => "");
+      return envoyer();
+    }
+    const chg = d.etag !== etag || offline;
+    S = d.state;
+    etag = d.etag;
+    ready = true;
+    if (offline) {
+      offline = false;
+      status("Connexion retrouvée.");
+    }
+    cache();
+    if (chg) render();
+  } catch (e) {
+    if (premier || !ready) {
+      try {
+        S = JSON.parse(localStorage.getItem(LS));
+      } catch (_) {
+      }
+      if (S && S.days) {
+        offline = true;
+        ready = true;
+        render();
+        status("Pas de connexion : dernière version enregistrée sur cet appareil (consultation).", true);
+      } else {
+        $("#app").innerHTML = "<p>Impossible de joindre le serveur. Vérifie la connexion puis recharge la page.</p>";
+      }
+    }
+  }
+}
+setInterval(() => {
+  if (!document.hidden && API) charger();
+}, 12e3);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && API) charger();
+});
+function render() {
+  if (!S) return;
+  const st = stats(), sc = window.scrollY, bs = $("#bench") ? $("#bench").scrollTop : 0;
+  document.body.classList.toggle("locked", !!S.locked);
+  document.body.classList.toggle("selecting", !!sel);
+  const conf = new Set(st.conf.map((c) => c.id + "|" + c.d.id + "|" + c.s.id)), alertes = st.trop.length + st.conf.length;
+  let h = '<header class="title"><img class="logo" src="logo-socaval.png" alt="So Caval"><div class="tcol"><h1 class="ttl">'.concat(esc(S.title), '</h1><div class="subt">').concat(esc(S.sub || ""), '</div></div>\n  <div class="tools"><button class="tb" id="undo" title="Annuler le dernier geste" aria-label="Annuler" ').concat(hist.length ? "" : "disabled", '>↶</button><button class="tb ').concat(S.locked ? "on" : "", '" id="lock" title="').concat(S.locked ? "Verrouillé : touche pour déverrouiller" : "Touche pour verrouiller", '" aria-label="Cadenas">').concat(S.locked ? "🔒" : "🔓", '</button><button class="tb" id="edit" title="Modifier le tableau (magasins, jours, créneaux, équipe)" aria-label="Modifier le tableau">✏️</button><button class="tb" id="export" title="Imprimer / Excel" aria-label="Imprimer ou exporter">🖨</button><button class="tb" id="aide" title="Mode d’emploi" aria-label="Mode d’emploi">?</button></div></header>\n  <div class="sub">').concat(S.locked ? '<span class="badge">🔒 Verrouillé</span>' : "", '<span class="badge"><b>').concat(st.n - st.vides, "/").concat(st.n, '</b> cases occupées</span><span class="badge"><b>').concat(st.vides, "</b> libre").concat(st.vides > 1 ? "s" : "", '</span><span class="badge"><b>').concat(st.pleines, "</b> complète").concat(st.pleines > 1 ? "s" : "", "</span>").concat(alertes ? '<button class="badge warn '.concat(alertOnly ? "on" : "", '" id="alertes">⚠ <b>').concat(alertes, "</b> alerte").concat(alertes > 1 ? "s" : "", "</button>") : "", "</div>\n  ").concat(!API ? '<p class="essai">Mode essai : les noms sont enregistrés sur cet appareil seulement, tant que le serveur n’est pas relié.</p>' : "", '\n  <div class="status ').concat(msg.w ? "warn" : "", '" id="status" role="status">').concat(esc(msg.t), "</div>");
+  if (alertOnly && alertes) h += '<div class="chap"><h2>Alertes</h2>'.concat(st.trop.map((t) => "<p>🔴 ".concat(esc(fday(t.d.date)), ", ").concat(esc(t.s.name.toLowerCase()), " – ").concat(esc(t.b.name), " : ").concat(t.c, " personnes pour ").concat(t.b.max, " places.</p>")).join("")).concat(st.conf.map((c) => "<p>🔴 ".concat(esc(mName(c.id)), " est à la fois à ").concat(esc(c.a.name), " et à ").concat(esc(c.b.name), " le ").concat(esc(fday(c.d.date)), " (").concat(esc(c.s.name.toLowerCase()), ").</p>")).join(""), "</div>");
+  h += '<section class="bench" id="bench" aria-label="Équipe"><h2>Équipe <small>'.concat(S.locked ? "Tableau verrouillé" : "Glisse un nom dans une case, ou touche le nom puis la case", '</small></h2><div class="jetons">');
+  for (const m of S.members) h += '<span class="jeton '.concat(sel && sel.id === m.id && sel.from === "bench" ? "sel" : "", '" data-j="').concat(m.id, '" data-from="bench" tabindex="0" role="button" aria-label="').concat(esc(m.name), ", ").concat(pl(countOf(m.id), "créneau").replace("créneaus", "créneaux"), '">').concat(esc(m.name), '<small title="créneaux">').concat(countOf(m.id), "</small></span>");
+  h += '<button class="addm" id="addm">+ Nom</button></div>';
+  if (sel) h += '<div class="tip">👉 <span><b>'.concat(esc(mName(sel.id)), "</b> : touche une case pour l’y ").concat(sel.from === "bench" ? "placer" : "déplacer").concat(sel.from !== "bench" ? ", ou touche ici pour le retirer" : "", '.</span><button class="lnk" id="unsel">Annuler</button></div>');
+  h += "</section>";
+  const cols = "grid-template-columns:minmax(78px,.55fr) repeat(".concat(S.shops.length, ",minmax(").concat(S.shops.length > 2 ? 130 : 0, "px,1fr))");
+  for (const d of days()) {
+    h += '<section class="chap"><h2>'.concat(esc(fday(d.date)), '</h2><div class="gwrap"><div class="g" style="').concat(cols, '"><div></div>').concat(S.shops.map((b) => '<div class="gh">'.concat(esc(b.name), "<small>").concat(b.max, " max</small></div>")).join(""));
+    for (const s of S.slots) {
+      h += '<div class="lab"><b>'.concat(esc(s.name), "</b><small>").concat(esc(s.hours), "</small></div>");
+      for (const b of S.shops) {
+        const k = K(d.id, s.id, b.id), c = cell(k), n = c.length;
+        let cls = n > b.max ? "trop" : n && n >= b.max ? "pleine" : "";
+        if (sel) {
+          if (c.indexOf(sel.id) >= 0) cls += " moi";
+          else if (n >= b.max || S.shops.some((o) => o.id !== b.id && K(d.id, s.id, o.id) !== sel.from && cell(K(d.id, s.id, o.id)).indexOf(sel.id) >= 0)) cls += " non";
+        }
+        h += '<div class="cell '.concat(cls, '" data-k="').concat(k, '" tabindex="0" role="button" aria-label="').concat(esc(fday(d.date) + ", " + s.name + ", " + b.name + " : " + (n ? c.map(mName).join(", ") : "libre")), '"><div class="cj">').concat(c.map((id) => '<span class="jeton mini '.concat(conf.has(id + "|" + d.id + "|" + s.id) ? "conf" : "", " ").concat(sel && sel.id === id && sel.from === k ? "sel" : "", '" data-j="').concat(id, '" data-from="').concat(k, '" tabindex="0" role="button">').concat(esc(mName(id)), '<button class="x" data-x="').concat(id, '" aria-label="Retirer ').concat(esc(mName(id)), '">✕</button></span>')).join("")).concat(n ? "" : '<span class="libre">libre</span>', '</div><span class="cnt">').concat(n, "/").concat(b.max, "</span></div>");
+      }
+    }
+    h += "</div></div></section>";
+  }
+  if (!S.days.length) h += "<p>Aucun jour : touche ✏️ pour en ajouter.</p>";
+  h += printHTML() + (modal ? modal() : "");
+  $("#app").innerHTML = h;
+  window.scrollTo(0, sc);
+  if ($("#bench")) $("#bench").scrollTop = bs;
+}
+function printHTML() {
+  let t = '<div class="print"><h1>'.concat(esc(S.title)).concat(S.sub ? " – " + esc(S.sub) : "", "</h1><table><thead><tr><th>Jour</th><th>Créneau</th><th>Horaires</th>").concat(S.shops.map((b) => "<th>".concat(esc(b.name), "</th>")).join(""), "</tr></thead><tbody>");
+  for (const d of days()) S.slots.forEach((s, i) => {
+    t += "<tr>".concat(i ? "" : '<td rowspan="'.concat(S.slots.length, '"><b>').concat(esc(fday(d.date)), "</b></td>"), "<td>").concat(esc(s.name), "</td><td>").concat(esc(s.hours), "</td>").concat(S.shops.map((b) => {
+      const c = cell(K(d.id, s.id, b.id));
+      return c.length ? "<td>".concat(esc(c.map(mName).join(", ")), "</td>") : '<td class="vide">—</td>';
+    }).join(""), "</tr>");
+  });
+  return t + "</tbody></table></div>";
+}
+function ouvrir(f) {
+  modal = f;
+  render();
+  setTimeout(() => {
+    const i = document.querySelector(".modal input");
+    if (i && !i.value) i.focus();
+  }, 0);
+}
+function fermer() {
+  modal = null;
+  D = null;
+  render();
+}
+const aideDlg = () => '<div class="modal"><div class="dlg"><h2>Mode d’emploi</h2><ul class="aidelst">\n<li><span class="ai">✋</span><span>Glisse un nom de l’équipe dans une case. Sur téléphone : touche le nom (il devient doré) puis touche la case.</span></li>\n<li><span class="ai">↔</span><span>Glisse un nom d’une case à une autre pour le déplacer, ou remets-le dans l’équipe pour le retirer. ✕ le retire aussi.</span></li>\n<li><span class="ai">🟡</span><span>Bord doré : case complète. Bord rouge : trop de monde. Une même personne ne peut pas être dans deux magasins au même créneau.</span></li>\n<li><span class="ai">↶</span><span>Annule le dernier geste.</span></li>\n<li><span class="ai">✏️</span><span>Magasins (et nombre maximum par case), jours, créneaux, équipe.</span></li>\n<li><span class="ai">🔒</span><span>Le cadenas (code) bloque toute modification pour tout le monde.</span></li>\n<li><span class="ai">🖨</span><span>Imprimer le tableau ou le télécharger en fichier Excel.</span></li></ul>\n<p style="font-size:14px;opacity:.85">Le tableau est partagé : chacun voit les changements des autres en quelques secondes.</p><div class="acts"><button class="bigbtn" id="cancel">Compris</button></div></div></div>';
+const nomDlg = () => '<div class="modal"><form class="dlg" id="nomform"><h2>Ajouter une personne</h2><label class="f" for="f-nom">Prénom ou nom</label><input class="txt" id="f-nom" required maxlength="40" autocomplete="off"><div class="acts"><button type="button" class="ghostbtn" id="cancel">Annuler</button><button class="bigbtn">Ajouter</button></div></form></div>';
+const exportDlg = () => '<div class="modal"><div class="dlg"><h2>Imprimer / exporter</h2><p>Le tableau complet, comme dans le fichier d’origine (une ligne par créneau, une colonne par magasin).</p><div class="acts" style="justify-content:flex-start"><button class="bigbtn" id="doprint">🖨 Imprimer</button><button class="ghostbtn" id="doxlsx">📊 Fichier Excel</button></div><p class="msg" id="xmsg" role="status"></p><div class="acts"><button class="ghostbtn" id="cancel">Fermer</button></div></div></div>';
+const lockDlg = () => '<div class="modal"><form class="dlg" id="lockform"><h2>'.concat(S.locked ? "🔓 Déverrouiller" : "🔒 Verrouiller", "</h2><p>").concat(S.locked ? "Une fois déverrouillé, toute l’équipe peut de nouveau poser et retirer des noms." : "Une fois verrouillé, plus personne ne peut modifier le tableau (consultation seulement).", '</p><label class="f" for="f-code">Code du cadenas</label><input class="txt" id="f-code" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8" required><p class="msg" id="lmsg" role="status"></p><div class="acts"><button type="button" class="ghostbtn" id="cancel">Annuler</button><button class="bigbtn">').concat(S.locked ? "Déverrouiller" : "Verrouiller", "</button></div></form></div>");
+function editDlg() {
+  const r = (sec, i, inner) => '<div class="row">'.concat(inner, '<button type="button" class="del" data-del="').concat(sec, ".").concat(i, '" aria-label="Supprimer">🗑</button></div>');
+  return '<div class="modal"><form class="dlg wide" id="editform"><h2>✏️ Modifier le tableau</h2>\n  <label class="f" for="e-t">Titre</label><input class="txt" id="e-t" data-ed="title" value="'.concat(esc(D.title), '" maxlength="60">\n  <label class="f" for="e-s">Sous-titre</label><input class="txt" id="e-s" data-ed="sub" value="').concat(esc(D.sub || ""), '" maxlength="80">\n  <h3>Magasins <small style="font-weight:400;color:#fffbea">nom · max par case</small></h3>').concat(D.shops.map((b, i) => r("shops", i, '<input class="txt" data-ed="shops.'.concat(i, '.name" value="').concat(esc(b.name), '" aria-label="Magasin" maxlength="40" required><input class="txt n" type="number" min="1" max="20" inputmode="numeric" data-ed="shops.').concat(i, '.max" value="').concat(b.max, '" aria-label="Nombre maximum par case">'))).join(""), '<button type="button" class="add" data-add="shops">+ Magasin</button>\n  <h3>Jours</h3>').concat(D.days.map((d, i) => r("days", i, '<input class="txt" type="date" data-ed="days.'.concat(i, '.date" value="').concat(esc(d.date), '" aria-label="Date" required>'))).join(""), '<button type="button" class="add" data-add="days">+ Jour</button>\n  <h3>Créneaux <small style="font-weight:400;color:#fffbea">nom · horaires</small></h3>').concat(D.slots.map((s, i) => r("slots", i, '<input class="txt" data-ed="slots.'.concat(i, '.name" value="').concat(esc(s.name), '" aria-label="Créneau" maxlength="30" required><input class="txt h" data-ed="slots.').concat(i, '.hours" value="').concat(esc(s.hours), '" aria-label="Horaires" maxlength="20">'))).join(""), '<button type="button" class="add" data-add="slots">+ Créneau</button>\n  <h3>Équipe</h3>').concat(D.members.map((m, i) => r("members", i, '<input class="txt" data-ed="members.'.concat(i, '.name" value="').concat(esc(m.name), '" aria-label="Nom" maxlength="40" required>'))).join(""), '<button type="button" class="add" data-add="members">+ Personne</button>\n  <p style="font-size:14px;opacity:.85">Supprimer un magasin, un jour, un créneau ou une personne libère les cases concernées.</p>\n  <div class="acts"><button type="button" class="ghostbtn" id="cancel">Annuler</button><button class="bigbtn">Enregistrer</button></div></form></div>');
+}
+function crc32(u) {
+  let c, t = crc32.t;
+  if (!t) {
+    t = crc32.t = [];
+    for (let n = 0; n < 256; n++) {
+      c = n;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 3988292384 ^ c >>> 1 : c >>> 1;
+      t[n] = c >>> 0;
+    }
+  }
+  c = -1;
+  for (let i = 0; i < u.length; i++) c = t[(c ^ u[i]) & 255] ^ c >>> 8;
+  return (c ^ -1) >>> 0;
+}
+function zip(files) {
+  const enc = new TextEncoder(), parts2 = [], cent = [];
+  let off = 0;
+  const h = (n, b) => {
+    const a = [];
+    for (let i = 0; i < b; i++) a.push(n >>> 8 * i & 255);
+    return a;
+  };
+  for (const [name, txt] of files) {
+    const nm = enc.encode(name), d = enc.encode(txt), c = crc32(d);
+    const loc = [80, 75, 3, 4, 20, 0, 0, 8, 0, 0, 0, 0, 0, 0, ...h(c, 4), ...h(d.length, 4), ...h(d.length, 4), ...h(nm.length, 2), 0, 0];
+    parts2.push(new Uint8Array(loc), nm, d);
+    cent.push([80, 75, 1, 2, 20, 0, 20, 0, 0, 8, 0, 0, 0, 0, 0, 0, ...h(c, 4), ...h(d.length, 4), ...h(d.length, 4), ...h(nm.length, 2), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ...h(off, 4)], nm);
+    off += loc.length + nm.length + d.length;
+  }
+  let cs = 0;
+  const cp = [];
+  for (let i = 0; i < cent.length; i += 2) {
+    cp.push(new Uint8Array(cent[i]), cent[i + 1]);
+    cs += cent[i].length + cent[i + 1].length;
+  }
+  return new Blob([...parts2, ...cp, new Uint8Array([80, 75, 5, 6, 0, 0, 0, 0, ...h(files.length, 2), ...h(files.length, 2), ...h(cs, 4), ...h(off, 4), 0, 0])], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+}
+function xlsx() {
+  const x = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
+  const col = (i) => (i >= 26 ? String.fromCharCode(64 + Math.floor(i / 26)) : "") + String.fromCharCode(65 + i % 26);
+  const cellX = (v, r, c, st) => typeof v === "number" ? '<c r="'.concat(col(c)).concat(r, '" s="').concat(st, '"><v>').concat(v, "</v></c>") : '<c r="'.concat(col(c)).concat(r, '" t="inlineStr" s="').concat(st, '"><is><t xml:space="preserve">').concat(x(v), "</t></is></c>");
+  const sheet = (rows, w, head, merges) => '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="'.concat(head, '" topLeftCell="A').concat(head + 1, '" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>').concat(w.map((v, i) => '<col min="'.concat(i + 1, '" max="').concat(i + 1, '" width="').concat(v, '" customWidth="1"/>')).join(""), "</cols><sheetData>").concat(rows.map((r, i) => '<row r="'.concat(i + 1, '">').concat(r.map((v, j) => cellX(v, i + 1, j, i === 0 ? 3 : i === head - 1 ? 1 : 2)).join(""), "</row>")).join(""), "</sheetData>").concat(merges.length ? '<mergeCells count="'.concat(merges.length, '">').concat(merges.map((m) => '<mergeCell ref="'.concat(m, '"/>')).join(""), "</mergeCells>") : "", "</worksheet>");
+  const titre = S.title + (S.sub ? " – " + S.sub : ""), n = S.slots.length;
+  const s1 = [[titre], ["Jour", "Créneau", "Horaires", ...S.shops.map((b) => b.name)]], m1 = [];
+  days().forEach((d) => {
+    const r0 = s1.length + 1;
+    S.slots.forEach((s, i) => s1.push([i ? "" : fday(d.date), s.name, s.hours, ...S.shops.map((b) => cell(K(d.id, s.id, b.id)).map(mName).join(", "))]));
+    if (n > 1) m1.push("A".concat(r0, ":A").concat(r0 + n - 1));
+  });
+  const s2 = [[titre], ["Personne", "Nombre de créneaux", "Créneaux"]];
+  for (const m of S.members) {
+    const L = [];
+    for (const d of days()) for (const s of S.slots) for (const b of S.shops) if (cell(K(d.id, s.id, b.id)).indexOf(m.id) >= 0) L.push(fday(d.date) + " " + s.name.toLowerCase() + " (" + s.hours + ") – " + b.name);
+    s2.push([m.name, L.length, L.join("\n")]);
+  }
+  const ws = ["Planning", "Par personne"];
+  return zip([
+    ["[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>'],
+    ["_rels/.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ["xl/workbook.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' + ws.map((n2, i) => '<sheet name="'.concat(n2, '" sheetId="').concat(i + 1, '" r:id="rId').concat(i + 1, '"/>')).join("") + "</sheets></workbook>"],
+    ["xl/_rels/workbook.xml.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ["xl/styles.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFE27A"/></patternFill></fill></fills><borders count="2"><border/><border><left style="thin"><color rgb="FFBBBBBB"/></left><right style="thin"><color rgb="FFBBBBBB"/></right><top style="thin"><color rgb="FFBBBBBB"/></top><bottom style="thin"><color rgb="FFBBBBBB"/></bottom></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf borderId="1" applyBorder="1"/><xf fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1"/><xf borderId="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf><xf fontId="2" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+    ["xl/worksheets/sheet1.xml", sheet(s1, [26, 14, 14, ...S.shops.map(() => 34)], 2, m1)],
+    ["xl/worksheets/sheet2.xml", sheet(s2, [20, 12, 70], 2, [])]
+  ]);
+}
+const fname = () => (S.title || "planning").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\w-]+/g, "-").replace(/^-|-$/g, "").toLowerCase() + ".xlsx";
+function telecharger(blob, name) {
+  const a = document.createElement("a"), u = URL.createObjectURL(blob);
+  a.href = u;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    URL.revokeObjectURL(u);
+    a.remove();
+  }, 5e3);
+}
+const root = document.getElementById("app");
+root.addEventListener("click", (e) => {
+  const t = e.target;
+  const b = t.closest("button");
+  if (b) {
+    const id = b.id;
+    if (b.dataset.x) {
+      const from = b.closest(".jeton").dataset.from, who = b.dataset.x;
+      sel = null;
+      return commit(() => retirer(who, from));
+    }
+    if (id === "cancel") return fermer();
+    if (id === "aide") return ouvrir(aideDlg);
+    if (id === "export") return ouvrir(exportDlg);
+    if (id === "doprint") {
+      fermer();
+      return setTimeout(() => window.print(), 50);
+    }
+    if (id === "doxlsx") {
+      try {
+        telecharger(xlsx(), fname());
+        $("#xmsg").textContent = "Fichier Excel téléchargé : " + fname();
+      } catch (er) {
+        $("#xmsg").textContent = "Export impossible : " + er.message;
+      }
+      return;
+    }
+    if (id === "lock") {
+      if (!API) return status("Le cadenas fonctionnera une fois le serveur relié.", true);
+      return ouvrir(lockDlg);
+    }
+    if (id === "edit") {
+      if (S.locked) return status(LOCKMSG, true);
+      D = clone({ title: S.title, sub: S.sub || "", shops: S.shops, days: S.days, slots: S.slots, members: S.members });
+      return ouvrir(editDlg);
+    }
+    if (id === "addm") return ouvrir(nomDlg);
+    if (id === "unsel") {
+      sel = null;
+      return render();
+    }
+    if (id === "undo") {
+      if (!hist.length) return;
+      const prev = hist.pop();
+      sel = null;
+      return commit(() => {
+        const p = JSON.parse(prev);
+        S.cells = p.cells;
+        S.members = p.members;
+        S.shops = p.shops;
+        S.days = p.days;
+        S.slots = p.slots;
+        S.title = p.title;
+        S.sub = p.sub;
+        cleanCells();
+        return "";
+      }, true);
+    }
+    if (id === "alertes") {
+      alertOnly = !alertOnly;
+      return render();
+    }
+    if (b.dataset.del) {
+      const p = b.dataset.del.split(".");
+      D[p[0]].splice(+p[1], 1);
+      return render();
+    }
+    if (b.dataset.add) {
+      const a = b.dataset.add;
+      if (a === "shops") D.shops.push({ id: uid("b"), name: "", max: 2 });
+      if (a === "slots") D.slots.push({ id: uid("s"), name: "", hours: "" });
+      if (a === "members") D.members.push({ id: uid("m"), name: "" });
+      if (a === "days") {
+        const L = D.days.map((d) => d.date).filter(Boolean).sort(), last = L[L.length - 1];
+        let nd = /* @__PURE__ */ new Date();
+        if (last) {
+          nd = /* @__PURE__ */ new Date(last + "T12:00");
+          nd.setDate(nd.getDate() + 1);
+        }
+        D.days.push({ id: uid("d"), date: nd.getFullYear() + "-" + String(nd.getMonth() + 1).padStart(2, "0") + "-" + String(nd.getDate()).padStart(2, "0") });
+      }
+      render();
+      const ins = document.querySelectorAll('[data-ed^="'.concat(a, '."][data-ed$=".name"]'));
+      if (ins.length) ins[ins.length - 1].focus();
+      return;
+    }
+    return;
+  }
+  if (t.closest(".modal")) return;
+  if (t.closest(".jeton")) return;
+  const c = t.closest(".cell");
+  if (c && sel) {
+    const s = sel;
+    sel = null;
+    return commit(() => placer(s.id, s.from, c.dataset.k));
+  }
+  if (t.closest("#bench") && sel && sel.from !== "bench") {
+    const s = sel;
+    sel = null;
+    return commit(() => retirer(s.id, s.from));
+  }
+});
+root.addEventListener("input", (e) => {
+  const el = e.target;
+  if (!el.dataset || !el.dataset.ed || !D) return;
+  const p = el.dataset.ed.split(".");
+  let o = D;
+  for (let i = 0; i < p.length - 1; i++) o = o[p[i]];
+  const f = p[p.length - 1];
+  o[f] = f === "max" ? Math.max(1, Math.min(20, parseInt(el.value, 10) || 1)) : el.value;
+});
+root.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.id === "nomform") {
+    const n = $("#f-nom").value.trim();
+    if (!n) return;
+    modal = null;
+    return commit(() => {
+      S.members.push({ id: uid("m"), name: n });
+      return "";
+    });
+  }
+  if (f.id === "editform") {
+    const E = clone(D);
+    E.title = E.title.trim() || "Papiers cadeaux";
+    E.sub = E.sub.trim();
+    E.members = E.members.filter((m) => m.name.trim()).map((m) => (m.name = m.name.trim(), m));
+    E.shops = E.shops.filter((b) => b.name.trim());
+    E.slots = E.slots.filter((s) => s.name.trim());
+    E.days = E.days.filter((d) => /^\d{4}-\d\d-\d\d$/.test(d.date));
+    if (!E.shops.length || !E.slots.length) return status("Il faut au moins un magasin et un créneau.", true);
+    modal = null;
+    D = null;
+    sel = null;
+    return commit(() => {
+      Object.assign(S, E);
+      cleanCells();
+      return "";
+    });
+  }
+  if (f.id === "lockform") {
+    const code = $("#f-code").value, want = !S.locked, m = $("#lmsg");
+    m.textContent = "Vérification…";
+    fetch(API, { method: "POST", headers: { "content-type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "lock", code, locked: want }) }).then((r) => r.json()).then((d) => {
+      if (d.error) {
+        m.textContent = d.error;
+        return;
+      }
+      S = d.state;
+      etag = d.etag;
+      hist = [];
+      sel = null;
+      modal = null;
+      render();
+      status(want ? "Tableau verrouillé." : "Tableau déverrouillé.");
+    }).catch(() => {
+      m.textContent = "Serveur injoignable.";
+    });
+  }
+});
+root.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (modal) return fermer();
+    if (sel) {
+      sel = null;
+      return render();
+    }
+  }
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const t = e.target;
+  if (t.closest(".modal") || t.tagName === "BUTTON" || t.tagName === "INPUT") return;
+  const j = t.classList && t.classList.contains("jeton") ? t : null;
+  if (j) {
+    e.preventDefault();
+    return toucher(j);
+  }
+  if (t.classList && t.classList.contains("cell") && sel) {
+    e.preventDefault();
+    const s = sel;
+    sel = null;
+    commit(() => placer(s.id, s.from, t.dataset.k));
+  }
+});
+function toucher(j) {
+  if (S.locked) return status(LOCKMSG, true);
+  const id = j.dataset.j, from = j.dataset.from;
+  if (sel && sel.id === id && sel.from === from) sel = null;
+  else if (sel && from !== "bench" && sel.from !== from && !(sel.id === id)) {
+    const s = sel;
+    sel = null;
+    return commit(() => placer(s.id, s.from, from));
+  } else sel = { id, from };
+  render();
+}
+root.addEventListener("pointerdown", (e) => {
+  const j = e.target.closest(".jeton");
+  if (!j || e.target.closest(".x") || e.button > 0 || modal) return;
+  if (S.locked || offline) {
+    return;
+  }
+  drag = { id: j.dataset.j, from: j.dataset.from, x: e.clientX, y: e.clientY, el: j, ghost: null, hot: null, pid: e.pointerId };
+  try {
+    j.setPointerCapture(e.pointerId);
+  } catch (_) {
+  }
+});
+root.addEventListener("pointermove", (e) => {
+  if (!drag || e.pointerId !== drag.pid) return;
+  if (!drag.ghost) {
+    if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 8) return;
+    const g = drag.el.cloneNode(true);
+    g.classList.add("ghost");
+    g.classList.remove("lift");
+    const x = g.querySelector(".x");
+    if (x) x.remove();
+    document.body.appendChild(g);
+    drag.ghost = g;
+    drag.el.classList.add("lift");
+    drag.dx = e.clientX - drag.el.getBoundingClientRect().left;
+    drag.dy = e.clientY - drag.el.getBoundingClientRect().top;
+    sel = null;
+    document.body.classList.remove("selecting");
+    defile();
+  }
+  e.preventDefault();
+  drag.cx = e.clientX;
+  drag.cy = e.clientY;
+  drag.ghost.style.transform = "translate(".concat(e.clientX - drag.dx, "px,").concat(e.clientY - drag.dy, "px)");
+  drag.ghost.style.display = "none";
+  const under = document.elementFromPoint(e.clientX, e.clientY);
+  drag.ghost.style.display = "";
+  const hot = under && (under.closest(".cell") || under.closest("#bench"));
+  if (hot !== drag.hot) {
+    if (drag.hot) drag.hot.classList.remove("hot");
+    drag.hot = hot;
+    if (hot) hot.classList.add("hot");
+  }
+}, { passive: false });
+function finDrag(e, annule) {
+  if (!drag || e && e.pointerId !== drag.pid) return;
+  const d = drag;
+  drag = null;
+  if (!d.ghost) {
+    if (!annule) toucher(d.el);
+    return;
+  }
+  d.ghost.remove();
+  d.el.classList.remove("lift");
+  if (d.hot) d.hot.classList.remove("hot");
+  if (annule || !d.hot) return render();
+  if (d.hot.id === "bench") {
+    if (d.from === "bench") return render();
+    return commit(() => retirer(d.id, d.from));
+  }
+  commit(() => placer(d.id, d.from, d.hot.dataset.k));
+}
+root.addEventListener("pointerup", (e) => finDrag(e, false));
+root.addEventListener("pointercancel", (e) => finDrag(e, true));
+function defile() {
+  if (!drag || !drag.ghost) return;
+  const y = drag.cy, b = $("#bench"), top = b ? Math.max(0, b.getBoundingClientRect().bottom) : 0, H = window.innerHeight;
+  let v = 0;
+  if (y != null) {
+    if (y > H - 70) v = Math.min(18, (y - (H - 70)) / 3 + 4);
+    else if (y < top + 60 && y > top) v = -Math.min(18, (top + 60 - y) / 3 + 4);
+  }
+  if (v) window.scrollBy(0, v);
+  requestAnimationFrame(defile);
+}
+document.addEventListener("contextmenu", (e) => {
+  if (e.target.closest && e.target.closest(".jeton")) e.preventDefault();
+});
+charger(true);
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {
+});
+</script>
+</body></html>
