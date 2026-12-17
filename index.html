@@ -32,18 +32,18 @@ button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--gold1);outline-offset:2px}
 .status{font-size:14px;min-height:20px;margin:0 0 8px;color:#3a1d08;font-weight:600}.status.warn{color:#8e1522}
 .essai{background:rgba(70,38,12,.78);border:1px dashed var(--line);border-radius:10px;padding:6px 10px;font-size:14px;margin:0 0 10px}
-.bench{position:-webkit-sticky;position:sticky;top:0;z-index:10;background:rgba(22,64,42,.97);border:2px solid var(--line);border-radius:16px;padding:8px 10px;margin-bottom:12px;box-shadow:0 8px 20px rgba(0,0,0,.25);max-height:42vh;overflow:auto}
+.bench{overscroll-behavior:contain;position:-webkit-sticky;position:sticky;top:0;z-index:10;background:rgba(22,64,42,.97);border:2px solid var(--line);border-radius:16px;padding:8px 10px;margin-bottom:12px;box-shadow:0 8px 20px rgba(0,0,0,.25);max-height:42vh;overflow:auto}
 .bench.hot{border-color:var(--gold1);box-shadow:0 0 0 3px rgba(255,226,122,.4)}
 .bench h2,.chap h2{font:700 18px var(--hand);margin:0 0 6px;display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;align-items:baseline}
 .bench h2 small{font:400 13px system-ui;opacity:.8}
 .jetons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.jeton{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:4px 11px;border-radius:9px;background:var(--card);color:var(--ink);font:600 16px system-ui,sans-serif;box-shadow:0 3px 0 #b8ad8a,0 4px 8px rgba(0,0,0,.3);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;white-space:nowrap;border:2px solid transparent}
+.jeton{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:2px 8px;border-radius:9px;background:var(--card);color:var(--ink);font:600 16px system-ui,sans-serif;box-shadow:0 3px 0 #b8ad8a,0 4px 8px rgba(0,0,0,.3);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;white-space:nowrap;border:2px solid transparent}
 .jeton small{font:600 12px system-ui;background:rgba(0,0,0,.08);border-radius:6px;padding:1px 5px}
 .jeton.sel{background:linear-gradient(145deg,var(--gold1),var(--gold2));color:#4a2c00;border-color:#fff3b8;box-shadow:0 3px 0 #9b6f10,0 0 14px rgba(255,214,90,.9)}
 .jeton.lift{opacity:.35}
 .jeton.conf{border-color:#d2402b;background:#ffd9d2}
-.jeton.mini{min-height:32px;font-size:14px;padding:2px 4px 2px 9px;box-shadow:0 2px 0 #b8ad8a;gap:2px}
-.jeton .x{border:0;background:none;color:#7a2a1c;font-size:14px;width:28px;height:28px;border-radius:6px;cursor:pointer;padding:0;line-height:1}
+.jeton.mini{min-height:28px;font-size:14px;padding:1px 1px 1px 7px;box-shadow:0 2px 0 #b8ad8a;gap:2px}
+.jeton .x{border:0;background:none;color:#7a2a1c;font-size:13px;width:24px;height:24px;border-radius:6px;cursor:pointer;padding:0;line-height:1}
 .ghost{position:fixed;left:0;top:0;z-index:100;pointer-events:none;box-shadow:0 10px 24px rgba(0,0,0,.45)!important;opacity:.95}
 .addm{border:2px dashed var(--line);background:none;border-radius:9px;min-height:38px;padding:4px 12px;cursor:pointer;font-weight:600}
 .tip{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:rgba(0,0,0,.25);border-radius:12px;padding:6px 10px;font-size:14px;margin-top:8px}
@@ -67,7 +67,7 @@ button,input,select{font:inherit;color:inherit}
 .cell.non{opacity:.45}
 .cell.ferme{cursor:not-allowed;border:2px solid rgba(255,255,255,.15);background:repeating-linear-gradient(135deg,rgba(0,0,0,.28) 0 8px,rgba(0,0,0,.12) 8px 16px);display:flex;align-items:center;justify-content:center;padding:6px}
 .cell.ferme .libre{font-style:normal;opacity:.75;font-weight:600}
-.ouv{border-collapse:collapse;margin:4px 0 10px;font-size:14px;width:100%}.ouv th,.ouv td{padding:4px 6px;text-align:center;border-bottom:1px solid rgba(255,255,255,.12)}.ouv th:first-child,.ouv td:first-child{text-align:left}.ouv input{width:24px;height:24px}.ouvj{font-weight:700;margin-top:8px}
+.ouv{border-collapse:collapse;margin:4px 0 10px;font-size:14px;width:100%}.ouv th,.ouv td{padding:4px 6px;text-align:center;border-bottom:1px solid rgba(255,255,255,.12)}.ouv th:first-child,.ouv td:first-child{text-align:left}.ouv input[type=checkbox]{width:24px;height:24px}.oc{display:inline-flex;align-items:center;gap:6px}.ouv .pl{width:58px;min-height:38px;padding:4px 6px;text-align:center}.ouv .pl:disabled{opacity:.35}.ouvj{font-weight:700;margin-top:8px}
 body.selecting .cell:not(.non):not(.moi){border-color:rgba(255,226,122,.7)}
 body.locked .x,body.locked .addm,body.locked #edit,body.locked #undo{display:none!important}
 body.locked .jeton{cursor:default}
@@ -163,10 +163,13 @@ function valid(k) {
   return S.days.some((x) => x.id === p.d) && S.slots.some((x) => x.id === p.s) && S.shops.some((x) => x.id === p.b);
 }
 const ferme = (k) => !!(S.fermes && S.fermes[k]);
+const mx = (k) => S.maxCase && S.maxCase[k] || (shop(parts(k).b) || { max: 1 }).max;
 function cleanCells() {
   S.fermes = S.fermes || {};
   for (const k in S.fermes) if (!valid(k) || !S.fermes[k]) delete S.fermes[k];
   for (const k in S.fermes) delete S.cells[k];
+  S.maxCase = S.maxCase || {};
+  for (const k in S.maxCase) if (!valid(k) || !(S.maxCase[k] > 0)) delete S.maxCase[k];
   const ids = new Set(S.members.map((m) => m.id));
   for (const k in S.cells) {
     if (!valid(k)) {
@@ -196,8 +199,9 @@ function stats() {
     n++;
     const c = cell(K(d.id, s.id, b.id)).length;
     if (!c) vides++;
-    if (c >= b.max) pleines++;
-    if (c > b.max) trop.push({ d, s, b, c });
+    const M = mx(K(d.id, s.id, b.id));
+    if (c >= M) pleines++;
+    if (c > M) trop.push({ d, s, b, c, m: M });
   }
   return { n, vides, pleines, trop, conf: conflits() };
 }
@@ -208,7 +212,7 @@ const gras = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g,
 function placesLibres(d) {
   let n = 0;
   const mdm = S.shops.filter((b) => /maison du monde/i.test(b.name)), L = mdm.length ? mdm : S.shops;
-  for (const s of S.slots) for (const b of L) if (!ferme(K(d.id, s.id, b.id))) n += Math.max(0, b.max - cell(K(d.id, s.id, b.id)).length);
+  for (const s of S.slots) for (const b of L) if (!ferme(K(d.id, s.id, b.id))) n += Math.max(0, mx(K(d.id, s.id, b.id)) - cell(K(d.id, s.id, b.id)).length);
   return n;
 }
 function appelHTML() {
@@ -244,7 +248,8 @@ function placer(id, from, to) {
   if (ferme(to)) return "Ce créneau est fermé : personne ne peut s’y inscrire.";
   const c = cell(to), b = shop(parts(to).b);
   if (c.indexOf(id) >= 0) return mName(id) + " est déjà dans cette case.";
-  if (c.length >= b.max) return "Case pleine : " + b.max + " personne" + (b.max > 1 ? "s" : "") + " au plus à " + b.name + ".";
+  const M = mx(to);
+  if (c.length >= M) return "Case pleine : " + M + " personne" + (M > 1 ? "s" : "") + " au plus sur ce créneau à " + b.name + ".";
   const p = parts(to);
   for (const o of S.shops) {
     if (o.id === p.b) continue;
@@ -407,7 +412,7 @@ function render() {
   document.body.classList.toggle("selecting", !!sel);
   const conf = new Set(st.conf.map((c) => c.id + "|" + c.d.id + "|" + c.s.id)), alertes = st.trop.length + st.conf.length;
   let h = '<header class="title"><img class="logo" src="logo-socaval.png" alt="So Caval"><div class="tcol"><h1 class="ttl">'.concat(esc(S.title), '</h1><div class="subt">').concat(esc(S.sub || ""), '</div></div>\n  <div class="tools"><button class="tb" id="undo" title="Annuler le dernier geste" aria-label="Annuler" ').concat(hist.length ? "" : "disabled", '>↶</button><button class="tb ').concat(S.locked ? "on" : "", '" id="lock" title="').concat(S.locked ? "Verrouillé : touche pour déverrouiller" : "Touche pour verrouiller", '" aria-label="Cadenas">').concat(S.locked ? "🔒" : "🔓", '</button><button class="tb" id="edit" title="Modifier le tableau (magasins, jours, créneaux, équipe)" aria-label="Modifier le tableau">✏️</button><button class="tb" id="export" title="Imprimer / Excel" aria-label="Imprimer ou exporter">🖨</button><button class="tb" id="aide" title="Mode d’emploi" aria-label="Mode d’emploi">?</button></div></header>\n  <div class="sub">').concat(S.locked ? '<span class="badge">🔒 Verrouillé</span>' : "", '<span class="badge"><b>').concat(st.n - st.vides, "/").concat(st.n, '</b> cases occupées</span><span class="badge"><b>').concat(st.vides, "</b> libre").concat(st.vides > 1 ? "s" : "", '</span><span class="badge"><b>').concat(st.pleines, "</b> complète").concat(st.pleines > 1 ? "s" : "", "</span>").concat(alertes ? '<button class="badge warn '.concat(alertOnly ? "on" : "", '" id="alertes">⚠ <b>').concat(alertes, "</b> alerte").concat(alertes > 1 ? "s" : "", "</button>") : "", "</div>\n  ").concat(!API ? '<p class="essai">Mode essai : les noms sont enregistrés sur cet appareil seulement, tant que le serveur n’est pas relié.</p>' : "", '\n  <div class="status ').concat(msg.w ? "warn" : "", '" id="status" role="status">').concat(esc(msg.t), "</div>");
-  if (alertOnly && alertes) h += '<div class="chap"><h2>Alertes</h2>'.concat(st.trop.map((t) => "<p>🔴 ".concat(esc(fday(t.d.date)), ", ").concat(esc(t.s.name.toLowerCase()), " – ").concat(esc(t.b.name), " : ").concat(t.c, " personnes pour ").concat(t.b.max, " places.</p>")).join("")).concat(st.conf.map((c) => "<p>🔴 ".concat(esc(mName(c.id)), " est à la fois à ").concat(esc(c.a.name), " et à ").concat(esc(c.b.name), " le ").concat(esc(fday(c.d.date)), " (").concat(esc(c.s.name.toLowerCase()), ").</p>")).join(""), "</div>");
+  if (alertOnly && alertes) h += '<div class="chap"><h2>Alertes</h2>'.concat(st.trop.map((t) => "<p>🔴 ".concat(esc(fday(t.d.date)), ", ").concat(esc(t.s.name.toLowerCase()), " – ").concat(esc(t.b.name), " : ").concat(t.c, " personnes pour ").concat(t.m, " places.</p>")).join("")).concat(st.conf.map((c) => "<p>🔴 ".concat(esc(mName(c.id)), " est à la fois à ").concat(esc(c.a.name), " et à ").concat(esc(c.b.name), " le ").concat(esc(fday(c.d.date)), " (").concat(esc(c.s.name.toLowerCase()), ").</p>")).join(""), "</div>");
   h += appelHTML();
   h += '<section class="bench" id="bench" aria-label="Équipe"><h2>Équipe <small>'.concat(S.locked ? "Tableau verrouillé" : "Glisse un nom dans une case, ou touche le nom puis la case", '</small></h2><div class="jetons">');
   for (const m of S.members) h += '<span class="jeton '.concat(sel && sel.id === m.id && sel.from === "bench" ? "sel" : "", '" data-j="').concat(m.id, '" data-from="bench" tabindex="0" role="button" aria-label="').concat(esc(m.name), ", ").concat(pl(countOf(m.id), "créneau").replace("créneaus", "créneaux"), '">').concat(esc(m.name), '<small title="créneaux">').concat(countOf(m.id), "</small></span>");
@@ -422,17 +427,17 @@ function render() {
     for (const s of S.slots) {
       h += '<div class="lab"><b>'.concat(esc(s.name), "</b><small>").concat(esc(s.hours), "</small></div>");
       for (const b of S.shops) {
-        const k = K(d.id, s.id, b.id), c = cell(k), n = c.length;
+        const k = K(d.id, s.id, b.id), c = cell(k), n = c.length, m = mx(k);
         if (ferme(k)) {
           h += '<div class="cell ferme" data-k="'.concat(k, '" aria-label="').concat(esc(fday(d.date) + ", " + s.name + ", " + b.name + " : fermé"), '"><span class="libre">🚫 Fermé</span></div>');
           continue;
         }
-        let cls = n > b.max ? "trop" : n && n >= b.max ? "pleine" : "";
+        let cls = n > m ? "trop" : n && n >= m ? "pleine" : "";
         if (sel) {
           if (c.indexOf(sel.id) >= 0) cls += " moi";
-          else if (n >= b.max || S.shops.some((o) => o.id !== b.id && K(d.id, s.id, o.id) !== sel.from && cell(K(d.id, s.id, o.id)).indexOf(sel.id) >= 0)) cls += " non";
+          else if (n >= m || S.shops.some((o) => o.id !== b.id && K(d.id, s.id, o.id) !== sel.from && cell(K(d.id, s.id, o.id)).indexOf(sel.id) >= 0)) cls += " non";
         }
-        h += '<div class="cell '.concat(cls, '" data-k="').concat(k, '" tabindex="0" role="button" aria-label="').concat(esc(fday(d.date) + ", " + s.name + ", " + b.name + " : " + (n ? c.map(mName).join(", ") : "libre")), '"><div class="cj">').concat(c.map((id) => '<span class="jeton mini '.concat(conf.has(id + "|" + d.id + "|" + s.id) ? "conf" : "", " ").concat(sel && sel.id === id && sel.from === k ? "sel" : "", '" data-j="').concat(id, '" data-from="').concat(k, '" tabindex="0" role="button">').concat(esc(mName(id)), '<button class="x" data-x="').concat(id, '" aria-label="Retirer ').concat(esc(mName(id)), '">✕</button></span>')).join("")).concat(n ? "" : '<span class="libre">libre</span>', '</div><span class="cnt">').concat(n, "/").concat(b.max, "</span></div>");
+        h += '<div class="cell '.concat(cls, '" data-k="').concat(k, '" tabindex="0" role="button" aria-label="').concat(esc(fday(d.date) + ", " + s.name + ", " + b.name + " : " + (n ? c.map(mName).join(", ") : "libre")), '"><div class="cj">').concat(c.map((id) => '<span class="jeton mini '.concat(conf.has(id + "|" + d.id + "|" + s.id) ? "conf" : "", " ").concat(sel && sel.id === id && sel.from === k ? "sel" : "", '" data-j="').concat(id, '" data-from="').concat(k, '" tabindex="0" role="button">').concat(esc(mName(id)), '<button class="x" data-x="').concat(id, '" aria-label="Retirer ').concat(esc(mName(id)), '">✕</button></span>')).join("")).concat(n ? "" : '<span class="libre">libre</span>', '</div><span class="cnt">').concat(n, "/").concat(m, "</span></div>");
       }
     }
     h += "</div></div></section>";
@@ -474,9 +479,9 @@ const exportDlg = () => '<div class="modal"><div class="dlg"><h2>Imprimer / expo
 const lockDlg = () => '<div class="modal"><form class="dlg" id="lockform"><h2>'.concat(S.locked ? "🔓 Déverrouiller" : "🔒 Verrouiller", "</h2><p>").concat(S.locked ? "Une fois déverrouillé, toute l’équipe peut de nouveau poser et retirer des noms." : "Une fois verrouillé, plus personne ne peut modifier le tableau (consultation seulement).", '</p><label class="f" for="f-code">Code du cadenas</label><input class="txt" id="f-code" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8" required><p class="msg" id="lmsg" role="status"></p><div class="acts"><button type="button" class="ghostbtn" id="cancel">Annuler</button><button class="bigbtn">').concat(S.locked ? "Déverrouiller" : "Verrouiller", "</button></div></form></div>");
 function editDlg() {
   const r = (sec, i, inner) => '<div class="row">'.concat(inner, '<button type="button" class="del" data-del="').concat(sec, ".").concat(i, '" aria-label="Supprimer">🗑</button></div>');
-  return '<div class="modal"><form class="dlg wide" id="editform"><h2>✏️ Modifier le tableau</h2>\n  <label class="f" for="e-t">Titre</label><input class="txt" id="e-t" data-ed="title" value="'.concat(esc(D.title), '" maxlength="60">\n  <label class="f" for="e-s">Sous-titre</label><input class="txt" id="e-s" data-ed="sub" value="').concat(esc(D.sub || ""), '" maxlength="80">\n  <h3>Appel aux bénévoles</h3><label class="f" for="e-at">Titre</label><input class="txt" id="e-at" data-ed="appel.titre" value="').concat(esc(D.appel.titre), '" maxlength="80">\n  <label class="f" for="e-ax">Texte <small>(entoure un mot de ** pour le mettre en gras)</small></label><textarea class="txt" id="e-ax" data-ed="appel.texte" rows="5" maxlength="600">').concat(esc(D.appel.texte), '</textarea>\n  <h3>Magasins <small style="font-weight:400;color:#fffbea">nom · max par case</small></h3>').concat(D.shops.map((b, i) => r("shops", i, '<input class="txt" data-ed="shops.'.concat(i, '.name" value="').concat(esc(b.name), '" aria-label="Magasin" maxlength="40" required><input class="txt n" type="number" min="1" max="20" inputmode="numeric" data-ed="shops.').concat(i, '.max" value="').concat(b.max, '" aria-label="Nombre maximum par case">'))).join(""), '<button type="button" class="add" data-add="shops">+ Magasin</button>\n  <h3>Jours</h3>').concat(D.days.map((d, i) => r("days", i, '<input class="txt" type="date" data-ed="days.'.concat(i, '.date" value="').concat(esc(d.date), '" aria-label="Date" required><label class="vit"><input type="checkbox" data-vit="').concat(i, '" ').concat(vitrine(d) ? "checked" : "", "> ⭐ vitrine</label>"))).join(""), '<button type="button" class="add" data-add="days">+ Jour</button>\n  <h3>Créneaux <small style="font-weight:400;color:#fffbea">nom · horaires</small></h3>').concat(D.slots.map((s, i) => r("slots", i, '<input class="txt" data-ed="slots.'.concat(i, '.name" value="').concat(esc(s.name), '" aria-label="Créneau" maxlength="30" required><input class="txt h" data-ed="slots.').concat(i, '.hours" value="').concat(esc(s.hours), '" aria-label="Horaires" maxlength="20">'))).join(""), '<button type="button" class="add" data-add="slots">+ Créneau</button>\n  <h3>Créneaux ouverts <small style="font-weight:400;color:#fffbea">décoche pour fermer</small></h3><p style="font-size:14px;opacity:.85;margin:0">Un créneau fermé ne peut recevoir personne ; les noms déjà inscrits y sont retirés à l’enregistrement.</p>\n  ').concat(D.days.slice().sort((a, b) => a.date < b.date ? -1 : 1).map((d) => '<div class="ouvj">'.concat(esc(fday(d.date)), '</div><table class="ouv"><tr><th></th>').concat(D.shops.map((b) => "<th>".concat(esc(b.name || "?"), "</th>")).join(""), "</tr>").concat(D.slots.map((sl) => "<tr><td>".concat(esc(sl.name || "?"), "</td>").concat(D.shops.map((b) => {
+  return '<div class="modal"><form class="dlg wide" id="editform"><h2>✏️ Modifier le tableau</h2>\n  <label class="f" for="e-t">Titre</label><input class="txt" id="e-t" data-ed="title" value="'.concat(esc(D.title), '" maxlength="60">\n  <label class="f" for="e-s">Sous-titre</label><input class="txt" id="e-s" data-ed="sub" value="').concat(esc(D.sub || ""), '" maxlength="80">\n  <h3>Appel aux bénévoles</h3><label class="f" for="e-at">Titre</label><input class="txt" id="e-at" data-ed="appel.titre" value="').concat(esc(D.appel.titre), '" maxlength="80">\n  <label class="f" for="e-ax">Texte <small>(entoure un mot de ** pour le mettre en gras)</small></label><textarea class="txt" id="e-ax" data-ed="appel.texte" rows="5" maxlength="600">').concat(esc(D.appel.texte), '</textarea>\n  <h3>Magasins <small style="font-weight:400;color:#fffbea">nom · max par défaut</small></h3>').concat(D.shops.map((b, i) => r("shops", i, '<input class="txt" data-ed="shops.'.concat(i, '.name" value="').concat(esc(b.name), '" aria-label="Magasin" maxlength="40" required><input class="txt n" type="number" min="1" max="20" inputmode="numeric" data-ed="shops.').concat(i, '.max" value="').concat(b.max, '" aria-label="Nombre maximum par case">'))).join(""), '<button type="button" class="add" data-add="shops">+ Magasin</button>\n  <h3>Jours</h3>').concat(D.days.map((d, i) => r("days", i, '<input class="txt" type="date" data-ed="days.'.concat(i, '.date" value="').concat(esc(d.date), '" aria-label="Date" required><label class="vit"><input type="checkbox" data-vit="').concat(i, '" ').concat(vitrine(d) ? "checked" : "", "> ⭐ vitrine</label>"))).join(""), '<button type="button" class="add" data-add="days">+ Jour</button>\n  <h3>Créneaux <small style="font-weight:400;color:#fffbea">nom · horaires</small></h3>').concat(D.slots.map((s, i) => r("slots", i, '<input class="txt" data-ed="slots.'.concat(i, '.name" value="').concat(esc(s.name), '" aria-label="Créneau" maxlength="30" required><input class="txt h" data-ed="slots.').concat(i, '.hours" value="').concat(esc(s.hours), '" aria-label="Horaires" maxlength="20">'))).join(""), '<button type="button" class="add" data-add="slots">+ Créneau</button>\n  <h3>Créneaux ouverts <small style="font-weight:400;color:#fffbea">case cochée = ouvert · nombre = personnes max</small></h3><p style="font-size:14px;opacity:.85;margin:0">Un créneau fermé ne peut recevoir personne ; les noms déjà inscrits y sont retirés à l’enregistrement.</p>\n  ').concat(D.days.slice().sort((a, b) => a.date < b.date ? -1 : 1).map((d) => '<div class="ouvj">'.concat(esc(fday(d.date)), '</div><table class="ouv"><tr><th></th>').concat(D.shops.map((b) => "<th>".concat(esc(b.name || "?"), "</th>")).join(""), "</tr>").concat(D.slots.map((sl) => "<tr><td>".concat(esc(sl.name || "?"), "</td>").concat(D.shops.map((b) => {
     const k = K(d.id, sl.id, b.id);
-    return '<td><input type="checkbox" data-ouv="'.concat(k, '" ').concat(D.fermes[k] ? "" : "checked", ' aria-label="').concat(esc(fday(d.date) + " " + sl.name + " " + b.name), ' ouvert"></td>');
+    return '<td><span class="oc"><input type="checkbox" data-ouv="'.concat(k, '" ').concat(D.fermes[k] ? "" : "checked", ' aria-label="').concat(esc(fday(d.date) + " " + sl.name + " " + b.name), ' ouvert"><input class="txt pl" type="number" min="1" max="20" inputmode="numeric" data-mc="').concat(k, '" value="').concat(D.maxCase[k] || b.max || 1, '" aria-label="Nombre de personnes ').concat(esc(fday(d.date) + " " + sl.name + " " + b.name), '" ').concat(D.fermes[k] ? "disabled" : "", "></span></td>");
   }).join(""), "</tr>")).join(""), "</table>")).join(""), "\n  <h3>Équipe</h3>").concat(D.members.map((m, i) => r("members", i, '<input class="txt" data-ed="members.'.concat(i, '.name" value="').concat(esc(m.name), '" aria-label="Nom" maxlength="40" required>'))).join(""), '<button type="button" class="add" data-add="members">+ Personne</button>\n  <p style="font-size:14px;opacity:.85">Supprimer un magasin, un jour, un créneau ou une personne libère les cases concernées.</p>\n  <div class="acts"><button type="button" class="ghostbtn" id="cancel">Annuler</button><button class="bigbtn">Enregistrer</button></div></form></div>');
 }
 function crc32(u) {
@@ -590,7 +595,7 @@ root.addEventListener("click", (e) => {
     }
     if (id === "edit") {
       if (S.locked) return status(LOCKMSG, true);
-      D = clone({ appel: { titre: S.appel && S.appel.titre || APPEL_T, texte: S.appel && S.appel.texte || APPEL_X }, fermes: S.fermes || {}, title: S.title, sub: S.sub || "", shops: S.shops, days: S.days, slots: S.slots, members: S.members });
+      D = clone({ appel: { titre: S.appel && S.appel.titre || APPEL_T, texte: S.appel && S.appel.texte || APPEL_X }, fermes: S.fermes || {}, maxCase: S.maxCase || {}, title: S.title, sub: S.sub || "", shops: S.shops, days: S.days, slots: S.slots, members: S.members });
       return ouvrir(editDlg);
     }
     if (id === "addm") return ouvrir(nomDlg);
@@ -613,6 +618,7 @@ root.addEventListener("click", (e) => {
         S.sub = p.sub;
         S.appel = p.appel;
         S.fermes = p.fermes;
+        S.maxCase = p.maxCase;
         cleanCells();
         return "";
       }, true);
@@ -672,10 +678,18 @@ root.addEventListener("change", (e) => {
   if (el.dataset && el.dataset.ouv && D) {
     if (el.checked) delete D.fermes[el.dataset.ouv];
     else D.fermes[el.dataset.ouv] = true;
+    const n = el.parentNode.querySelector(".pl");
+    if (n) n.disabled = !el.checked;
   }
 });
 root.addEventListener("input", (e) => {
   const el = e.target;
+  if (el.dataset && el.dataset.mc && D) {
+    const v = Math.max(1, Math.min(20, parseInt(el.value, 10) || 1)), b = D.shops.find((x) => x.id === parts(el.dataset.mc).b);
+    if (b && v === b.max) delete D.maxCase[el.dataset.mc];
+    else D.maxCase[el.dataset.mc] = v;
+    return;
+  }
   if (!el.dataset || !el.dataset.ed || !D) return;
   const p = el.dataset.ed.split(".");
   let o = D;
@@ -835,14 +849,19 @@ root.addEventListener("pointercancel", (e) => finDrag(e, true));
 function defile() {
   if (!drag || !drag.ghost) return;
   const y = drag.cy, b = $("#bench"), top = b ? Math.max(0, b.getBoundingClientRect().bottom) : 0, H = window.innerHeight;
+  if (y != null && y > top + 110) drag.arme = true;
+  const br = b ? b.getBoundingClientRect() : null, dansBanc = br && y >= br.top && y <= br.bottom;
   let v = 0;
-  if (y != null) {
+  if (y != null && !dansBanc && Math.abs(y - drag.y) > 40) {
     if (y > H - 70) v = Math.min(18, (y - (H - 70)) / 3 + 4);
-    else if (y < top + 60 && y > top) v = -Math.min(18, (top + 60 - y) / 3 + 4);
+    else if (drag.arme && y < top + 60 && y > top) v = -Math.min(18, (top + 60 - y) / 3 + 4);
   }
   if (v) window.scrollBy(0, v);
   requestAnimationFrame(defile);
 }
+document.addEventListener("touchmove", (e) => {
+  if (drag) e.preventDefault();
+}, { passive: false });
 document.addEventListener("contextmenu", (e) => {
   if (e.target.closest && e.target.closest(".jeton")) e.preventDefault();
 });
